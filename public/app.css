@@ -420,3 +420,10 @@ a.b:hover{border-color:var(--a1)}
   .chips{gap:8px}
   .hero .chips{margin-top:10px}
 }
+
+/* batch */
+.batchc{border-left:4px solid var(--a1)}
+.batchc.ok{border-left-color:var(--ok,#2e9d6a)}
+.batchc code{white-space:normal;word-break:break-word;font-size:12px}
+#bpaste{width:100%;font-family:ui-monospace,Menlo,monospace;font-size:12px}
+#bpv .tw{margin-top:8px;overflow-x:auto}

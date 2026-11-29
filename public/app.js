@@ -165,50 +165,59 @@ const LITE = {
 };
 const LITE_XP = 4, LITE_EXTRA_XP = 5, LITE_BONUS = 20, LITE_FULL = 15;
 
-/* Quick links from each Lite task to the right tool: [label, destination, group filter] */
+/* Quick links from each task to the right tool: [label, destination, group filter]. Lite and full mode use different task ids. */
+const BT = ['Add today’s batch', 'batch', ''];
 const LITE_LINKS = {
   optimai: {
-    disc: [['Search prompts', 'find', ''], ['Add in Pipeline', 'pipe', '']],
-    out: [['Find people', 'find', 'LinkedIn people'], ['Outreach scripts', 'scripts', 'LinkedIn'], ['Email scripts', 'scripts', 'Email']],
-    fu: [['Reply scripts', 'scripts', 'Replies'], ['Who is due', 'pipe', '']],
-    conv: [['Call scripts', 'scripts', 'Calls'], ['Objection scripts', 'scripts', 'Objections'], ['Pipeline', 'pipe', '']],
-    part: [['Network', 'partners', ''], ['Stakeholder scripts', 'scripts', 'Partners']],
-    cont: [['Ready-to-post', 'content', 'ready'], ['AI prompts', 'prompts', '']],
-    part2: [['Network', 'partners', ''], ['Stakeholder scripts', 'scripts', 'Partners']],
-    sales: [['Call scripts', 'scripts', 'Calls'], ['Pipeline', 'pipe', '']],
-    conn: [['Find people', 'find', 'LinkedIn people'], ['Connection notes', 'scripts', 'LinkedIn']],
+    conn: [['Find people', 'find', 'LinkedIn people'], ['Connection notes', 'scripts', 'LinkedIn'], BT],
     msg: [['Message scripts', 'scripts', 'LinkedIn'], ['Who is due', 'pipe', '']],
     after: [['Accepted-note scripts', 'scripts', 'LinkedIn'], ['Pipeline', 'pipe', '']],
     replies: [['Reply scripts', 'scripts', 'Replies'], ['Who is due', 'pipe', '']],
     disc: [['Call scripts', 'scripts', 'Calls'], ['Pipeline', 'pipe', '']],
-    res: [['Search prompts', 'find', ''], ['Add in Pipeline', 'pipe', '']],
+    res: [BT, ['Search prompts', 'find', ''], ['Add in Pipeline', 'pipe', '']],
     content: [['Ready-to-post', 'content', 'ready'], ['AI prompts', 'prompts', '']],
     partner: [['Network', 'partners', ''], ['Stakeholder scripts', 'scripts', 'Partners']],
     trk: [['Open Pipeline', 'pipe', '']]
   },
   nudge: {
-    out: [['Find people', 'find', 'LinkedIn people'], ['Outreach scripts', 'scripts', 'LinkedIn'], ['Email scripts', 'scripts', 'Email']],
-    deals: [['Reply scripts', 'scripts', 'Replies'], ['Who is due', 'pipe', '']],
-    rel: [['Network', 'partners', ''], ['Email scripts', 'scripts', 'Email']],
-    crm: [['Open Pipeline', 'pipe', '']],
-    xr: [['Search prompts', 'find', ''], ['Add in Pipeline', 'pipe', '']],
-    xo: [['Find people', 'find', 'LinkedIn people'], ['Outreach scripts', 'scripts', 'LinkedIn']],
-    xf: [['Reply scripts', 'scripts', 'Replies'], ['Pipeline', 'pipe', '']],
-    xc: [['Ready-to-post', 'content', 'ready'], ['Newsletter scripts', 'scripts', 'Newsletter'], ['AI prompts', 'prompts', '']],
-    xl: [['Network', 'partners', ''], ['Email scripts', 'scripts', 'Email']],
-    conn: [['Find people', 'find', 'LinkedIn people'], ['Connection notes', 'scripts', 'LinkedIn']],
+    conn: [['Find people', 'find', 'LinkedIn people'], ['Connection notes', 'scripts', 'LinkedIn'], BT],
     msg: [['Message scripts', 'scripts', 'LinkedIn'], ['Who is due', 'pipe', '']],
     after: [['Accepted-note scripts', 'scripts', 'LinkedIn'], ['Pipeline', 'pipe', '']],
     replies: [['Reply scripts', 'scripts', 'Replies'], ['Who is due', 'pipe', '']],
     disc: [['Call scripts', 'scripts', 'Calls'], ['Pipeline', 'pipe', '']],
-    res: [['Search prompts', 'find', ''], ['Add in Pipeline', 'pipe', '']],
+    res: [BT, ['Search prompts', 'find', ''], ['Add in Pipeline', 'pipe', '']],
     content: [['Ready-to-post', 'content', 'ready'], ['AI prompts', 'prompts', '']],
     partner: [['Network', 'partners', ''], ['Email scripts', 'scripts', 'Email']],
     trk: [['Open Pipeline', 'pipe', '']]
   }
 };
+const FULL_LINKS = {
+  optimai: {
+    disc: [BT, ['Search prompts', 'find', ''], ['Add in Pipeline', 'pipe', '']],
+    out: [['Find people', 'find', 'LinkedIn people'], ['Outreach scripts', 'scripts', 'LinkedIn'], ['Email scripts', 'scripts', 'Email'], BT],
+    fu: [['Reply scripts', 'scripts', 'Replies'], ['Who is due', 'pipe', '']],
+    conv: [['Call scripts', 'scripts', 'Calls'], ['Objection scripts', 'scripts', 'Objections'], ['Pipeline', 'pipe', '']],
+    part: [['Network', 'partners', ''], ['Stakeholder scripts', 'scripts', 'Partners']],
+    trk: [['Open Pipeline', 'pipe', '']],
+    cont: [['Ready-to-post', 'content', 'ready'], ['AI prompts', 'prompts', '']],
+    part2: [['Network', 'partners', ''], ['Stakeholder scripts', 'scripts', 'Partners']],
+    sales: [['Call scripts', 'scripts', 'Calls'], ['Pipeline', 'pipe', '']]
+  },
+  nudge: {
+    res: [BT, ['Search prompts', 'find', ''], ['Add in Pipeline', 'pipe', '']],
+    out: [['Find people', 'find', 'LinkedIn people'], ['Outreach scripts', 'scripts', 'LinkedIn'], ['Email scripts', 'scripts', 'Email'], BT],
+    deals: [['Reply scripts', 'scripts', 'Replies'], ['Who is due', 'pipe', '']],
+    rel: [['Network', 'partners', ''], ['Email scripts', 'scripts', 'Email']],
+    crm: [['Open Pipeline', 'pipe', '']],
+    xr: [BT, ['Search prompts', 'find', ''], ['Add in Pipeline', 'pipe', '']],
+    xo: [['Find people', 'find', 'LinkedIn people'], ['Outreach scripts', 'scripts', 'LinkedIn'], BT],
+    xf: [['Reply scripts', 'scripts', 'Replies'], ['Pipeline', 'pipe', '']],
+    xc: [['Ready-to-post', 'content', 'ready'], ['Newsletter scripts', 'scripts', 'Newsletter'], ['AI prompts', 'prompts', '']],
+    xl: [['Network', 'partners', ''], ['Email scripts', 'scripts', 'Email']]
+  }
+};
 function liteLinks(pb, id, cls) {
-  const l = (LITE_LINKS[pb] || {})[id] || [];
+  const l = ((lite() ? LITE_LINKS : FULL_LINKS)[pb] || {})[id] || [];
   return l.length ? `<div class="lnks">${l.map((x, i) => `<button class="b ${i === 0 && cls ? 'p' : ''} sm" data-act="lgo" data-pb="${pb}" data-to="${x[1]}" data-g="${esc(x[2])}">${esc(x[0])} →</button>`).join('')}</div>` : '';
 }
 
@@ -272,7 +281,10 @@ const defaultGoals = () => [
 function norm(o) {
   o = o || {};
   const s = Object.assign({ prospects: [], partners: [], days: {}, reviews: {}, tasks: [], plan: {}, planSeeded: {}, rec: {}, launch: {}, scripts: [], scriptEdits: {}, ideaState: {}, ideasUser: [], badges: {}, carried: {}, meta: {}, updatedAt: 0 }, o);
-  s.settings = Object.assign({ pb: 'optimai', launchMon: '2026-11-02' }, s.settings || {});
+  s.settings = Object.assign({ pb: 'optimai', launchMon: '2026-11-02', dailyN: 15, liteN: 5, minimal: false, map: {} }, s.settings || {});
+  if (!s.settings.map || typeof s.settings.map !== 'object') s.settings.map = {};
+  s.batch = Object.assign({ cur: null, hist: [], seen: {} }, s.batch && typeof s.batch === 'object' ? s.batch : {});
+  if (!Array.isArray(s.batch.hist)) s.batch.hist = []; if (!s.batch.seen || typeof s.batch.seen !== 'object') s.batch.seen = {};
   s.settings.find = Object.assign({ city: 'Melbourne', optimai: { industry: 'accounting', role: 'owner' }, nudge: { industry: 'SaaS', role: 'founder' } }, s.settings.find || {});
   s.settings.start = Object.assign({ optimai: s.settings.launchMon, nudge: s.settings.launchMon }, s.settings.start || {});
   s.lite = Object.assign({ on: false, since: '', days: {}, log: [] }, s.lite && typeof s.lite === 'object' ? s.lite : {});
@@ -312,7 +324,7 @@ let S;
   S = norm({});
 })();
 
-const ui = { fg: '', nt: '', npb: 'cur', lo: 0, pq: '', ppb: 'cur', rs: false, rsKeep: true, rsGoals: true, date: '', term: '', gq: '', tab: 'dash', q: '', sf: '', pbf: 'cur', revWk: '', libPb: '', libQ: '', libSec: '', libView: 'plan', ctab: 'ideas', ik: '', is: '', iw: false, iq: '', ipb: 'cur', sg: '', sq: '', spf: 'cur', ask: '', edit: null, fill: null, fillVals: {}, focus: null, menu: false, pal: { open: false, q: '', sel: 0, res: [] } };
+const ui = { paste: '', pmap: {}, bres: null, bedit: false, bmapOpen: false, fg: '', nt: '', npb: 'cur', lo: 0, pq: '', ppb: 'cur', rs: false, rsKeep: true, rsGoals: true, date: '', term: '', gq: '', tab: 'dash', q: '', sf: '', pbf: 'cur', revWk: '', libPb: '', libQ: '', libSec: '', libView: 'plan', ctab: 'ideas', ik: '', is: '', iw: false, iq: '', ipb: 'cur', sg: '', sq: '', spf: 'cur', ask: '', edit: null, fill: null, fillVals: {}, focus: null, menu: false, pal: { open: false, q: '', sel: 0, res: [] } };
 let dirty = false, pushTimer = null;
 
 function setStatus(t) { const e = $('#sync'); if (e) e.textContent = t; }
@@ -532,6 +544,7 @@ function vToday() {
   h += `<div class="card hero"><div class="ring" style="--p:${pct}"><span>${pct}%</span></div><div class="txt"><b>${fmt(t, { weekday: 'long', day: 'numeric', month: 'long' })}</b><span class="d">${esc(pi.label)}</span><span class="d">${esc(P.focus[dow(t)])}</span><div class="chips"><span class="chip">🔥 ${st.streak}-day streak</span><span class="chip">⭐ ${dayXP(t)} XP ${isT ? 'today' : 'that day'}</span><span class="chip">${full ? '✅ Core done' : mins + ' of 60 min'}</span></div></div></div>`;
   h += `<p class="d" style="margin:-2px 0 10px">“Today” is the date on your device (${esc((Intl.DateTimeFormat().resolvedOptions().timeZone) || 'local time')}). It changes at midnight. Your plan’s Day 1 is set on the <button class="term" data-act="tab" data-k="roadmap">Roadmap</button> page.</p>`;
 
+  if (isT) h += batchCard(t);
   const y = prevWorking(t), yd = S.days[y];
   if (isT && yd && !S.lite.days[y] && !S.carried[y] && !coreDone(y, pb) && (Object.values(yd.c).some(Boolean) || Object.values(yd.n).some(Boolean))) {
     const miss = P.core.filter(c => !yd.c[ck(pb, c[0])]);
@@ -561,31 +574,31 @@ function vToday() {
 const scoreInfo = s => s === '' || s == null ? '' : (+s >= 75 ? '<span class="pill ok">Score ' + s + ' · approach</span>' : +s >= 55 ? '<span class="pill warn">Score ' + s + ' · nurture</span>' : '<span class="pill bad">Score ' + s + ' · drop</span>');
 function contactLine(p) {
   const bits = [];
-  if (p.email) bits.push(`<a href="mailto:${esc(p.email)}">${esc(p.email)}</a>`);
+  if (p.email) bits.push(p.mail === 'no' ? `<span title="No cleared basis to email this person">${esc(p.email)} (not cleared)</span>` : `<a href="mailto:${esc(p.email)}">${esc(p.email)}</a>`);
   if (p.phone) bits.push(`<a href="tel:${esc(p.phone.replace(/[^+\d]/g, ''))}">${esc(p.phone)}</a>`);
   if (p.li) bits.push(`<a href="${esc(/^https?:/i.test(p.li) ? p.li : 'https://' + p.li)}" target="_blank" rel="noopener">LinkedIn</a>`);
   return bits.length ? `<span class="contact">${bits.join(' · ')}</span>` : '';
 }
 function pCard(p) {
-  const warn = p.ch === 'Email' && !p.email ? '<span class="pill warn">Add an email address</span>' : (p.email && p.basis.startsWith('n/a') ? '<span class="pill bad">Record the email basis</span>' : '');
+  const warn = p.ch === 'Email' && !p.email ? '<span class="pill warn">Add an email address</span>' : (p.email && p.mail !== 'no' && p.basis.startsWith('n/a') ? '<span class="pill bad">Record the email basis</span>' : '');
   const hasC = p.email || p.phone || p.li;
-  return `<div class="card prospect"><div class="phead"><div class="grow"><b>${esc(p.name)}</b> ${pbTag(p.pb)}<span class="d">${esc(p.biz)} · ${esc(p.seg)} · via ${esc(p.ch)}</span>${contactLine(p)}</div>
+  return `<div class="card prospect"><div class="phead"><div class="grow"><b>${esc(p.name)}</b> ${pbTag(p.pb)}<span class="d">${esc(p.biz)}${p.role ? ' · ' + esc(p.role) : ''} · ${esc(p.seg)} · via ${esc(p.ch)}</span>${contactLine(p)}</div>
  <div class="pctl"><select data-act="stage" data-id="${p.id}" aria-label="Stage">${STAGES.map(s => `<option ${s === p.stage ? 'selected' : ''}>${s}</option>`).join('')}</select>
  <input type="date" data-act="due" data-id="${p.id}" value="${p.next || ''}" aria-label="Next follow-up">
  <button class="b" data-act="touch" data-id="${p.id}">Log touch</button><button class="b x" data-act="del" data-id="${p.id}" aria-label="Delete">✕</button></div></div>
- <div class="chips" style="margin:6px 0 2px">${scoreInfo(p.score)}${warn}<span class="pill">Touches ${p.touches}/${PB[p.pb].max}</span></div>
+ <div class="chips" style="margin:6px 0 2px">${scoreInfo(p.score)}${warn}<span class="pill">Touches ${p.touches}/${PB[p.pb].max}</span>${p.mail === 'no' ? '<span class="pill warn">LinkedIn only: email not cleared</span>' : ''}${p.dnc ? '<span class="pill bad">Do not contact</span>' : ''}${p.bid ? `<span class="pill">${esc(batchName(p.bid))}</span>` : ''}</div>
  <span class="d">Source: ${esc(p.src) || '—'} · Signal: ${esc(p.sig) || '—'} · Basis: ${esc(p.basis)}</span>
  <details class="more"><summary>${hasC ? 'Edit contact details' : 'Add contact details'}</summary><div class="mbody"><div class="form">
  <div><label class="l" for="em_${p.id}">Email</label><input id="em_${p.id}" type="email" inputmode="email" autocomplete="off" data-act="pf" data-f="email" data-id="${p.id}" value="${esc(p.email)}" placeholder="name@company.com"></div>
  <div><label class="l" for="ph_${p.id}">Phone</label><input id="ph_${p.id}" type="tel" inputmode="tel" autocomplete="off" data-act="pf" data-f="phone" data-id="${p.id}" value="${esc(p.phone)}" placeholder="0400 000 000"></div>
  <div><label class="l" for="li_${p.id}">LinkedIn URL</label><input id="li_${p.id}" type="url" inputmode="url" autocomplete="off" data-act="pf" data-f="li" data-id="${p.id}" value="${esc(p.li)}" placeholder="linkedin.com/in/…"></div>
  <div><label class="l" for="bs_${p.id}">Email basis (Spam Act)</label><select id="bs_${p.id}" data-act="pbasis" data-id="${p.id}">${BASIS.map(b => `<option ${b === p.basis ? 'selected' : ''}>${esc(b)}</option>`).join('')}</select></div></div>
- <p class="d">Only email an address that is published for the person’s role or that they gave you, and record where you found it in the source field.</p></div></details>
+ <p class="d">Only email an address that is published for the person’s role or that they gave you, and record where you found it in the source field.</p>${p.dnc ? '' : `<button class="b x" data-act="dnc" data-id="${p.id}">Mark do not contact</button>`}</div></details>
  <textarea data-act="note" data-id="${p.id}" placeholder="Notes: workflow, hours per week, tools, objections" style="margin-top:6px;min-height:44px">${esc(p.note)}</textarea></div>`;
 }
 function filtered() {
   const pb = S.settings.pb, q = ui.q.toLowerCase();
-  return S.prospects.filter(p => (ui.pbf === 'all' || p.pb === pb) && (!ui.sf || p.stage === ui.sf) && (!q || (p.name + ' ' + p.biz + ' ' + p.src + ' ' + p.sig + ' ' + p.note + ' ' + p.email + ' ' + p.phone).toLowerCase().includes(q)));
+  return S.prospects.filter(p => (ui.pbf === 'all' || p.pb === pb) && (!ui.sf || p.stage === ui.sf) && (!q || (p.name + ' ' + p.biz + ' ' + p.src + ' ' + p.sig + ' ' + p.note + ' ' + p.email + ' ' + p.phone + ' ' + (p.role || '') + ' ' + (p.persona || '') + ' ' + (p.industry || '')).toLowerCase().includes(q)));
 }
 function plist() {
   const l = filtered();
@@ -621,7 +634,7 @@ function vPartners() {
   let h = `<p class="sub" style="margin-top:12px">Everyone who is not a prospect but matters to your pipeline: clients, referral partners, agency partners, introducers and community or program contacts. One touch a day keeps the network warm. Contacted today counts toward your Stakeholder touches.</p>`;
   h += `<div class="form"><div><label class="l" for="p_name">Name</label><input id="p_name"></div><div><label class="l" for="p_type">Type</label><input id="p_type" list="stktypes" placeholder="Client, referral partner…"><datalist id="stktypes">${STK_TYPES.map(x => `<option value="${x}">`).join('')}</datalist></div><div><label class="l" for="p_pb">Relevant to</label><select id="p_pb"><option value="both">Both playbooks</option><option value="optimai" ${pb === 'optimai' ? 'selected' : ''}>OptimAI</option><option value="nudge" ${pb === 'nudge' ? 'selected' : ''}>Nudge Digital</option></select></div><div><label class="l" for="p_email">Email</label><input id="p_email" type="email" inputmode="email"></div><div><label class="l" for="p_phone">Phone</label><input id="p_phone" type="tel" inputmode="tel"></div><div><label class="l" for="p_next">Next action</label><input id="p_next"></div></div><button class="b p" data-act="addp">Add to network</button>`;
   h += `<h2>Network <small>${list.length}</small></h2><div class="chips" style="margin:0 0 8px"><button class="chip ${!ui.nt ? 'on' : ''}" data-act="ntype" data-k="">All</button>${types.map(x => `<button class="chip ${ui.nt === x ? 'on' : ''}" data-act="ntype" data-k="${esc(x)}">${esc(x)} (${all.filter(p => (p.type || 'Other stakeholder') === x).length})</button>`).join('')}<button class="chip ${ui.npb === 'all' ? 'on' : ''}" data-act="npb" data-k="${ui.npb === 'all' ? 'cur' : 'all'}">${ui.npb === 'all' ? 'Showing both playbooks' : 'Show both playbooks'}</button></div>`;
-  h += list.length ? list.map(p => `<div class="card"><div class="row"><div class="grow"><b>${esc(p.name)}</b> <span class="pill">${esc(p.type) || 'Stakeholder'}</span> ${p.pb === 'both' ? '<span class="pill">Both</span>' : pbChip(p.pb)}<span class="d">Last contact: ${p.last ? fmt(p.last) : '—'} · Next: ${esc(p.next) || '—'}</span>${contactLine(p)}</div><button class="b p" data-act="ptouch" data-id="${p.id}">Contacted today</button><button class="b x" data-act="delp" data-id="${p.id}" aria-label="Remove">✕</button></div>
+  h += list.length ? list.map(p => `<div class="card"><div class="row"><div class="grow"><b>${esc(p.name)}</b> <span class="pill">${esc(p.type) || 'Stakeholder'}</span> ${p.pb === 'both' ? '<span class="pill">Both</span>' : pbChip(p.pb)}<span class="d">${esc([p.role, p.biz].filter(Boolean).join(' · '))}${p.role || p.biz ? ' · ' : ''}Last contact: ${p.last ? fmt(p.last) : '—'} · Next: ${esc(p.next) || '—'}</span>${contactLine(p)}</div><button class="b p" data-act="ptouch" data-id="${p.id}">Contacted today</button><button class="b x" data-act="delp" data-id="${p.id}" aria-label="Remove">✕</button></div>
  <div class="row" style="margin-top:6px"><span class="d">Referrals sent <b>${p.sent || 0}</b></span><button class="b" data-act="pn" data-f="sent" data-id="${p.id}">+</button><span class="d" style="margin-left:10px">Received <b>${p.rec || 0}</b></span><button class="b" data-act="pn" data-f="rec" data-id="${p.id}">+</button></div>
  <input data-act="pnext" data-id="${p.id}" value="${esc(p.next)}" placeholder="Next action" style="margin-top:6px" aria-label="Next action"></div>`).join('') : '<div class="card d">Nobody here yet. Start with your last three clients, one referral partner (web developer, bookkeeper, IT provider) and one agency you respect.</div>';
   return h;
@@ -705,6 +718,7 @@ const ICON = {
   dash: '<path d="M3 3h7v9H3zM14 3h7v5h-7zM14 12h7v9h-7zM3 16h7v5H3z"/>',
   today: '<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 12l3 3 5-6"/>',
   pipe: '<path d="M3 4h18l-7 9v6l-4 2v-8z"/>',
+  batch: '<rect x="4" y="3" width="16" height="4" rx="1.5"/><rect x="4" y="10" width="16" height="4" rx="1.5"/><rect x="4" y="17" width="16" height="4" rx="1.5"/>',
   partners: '<circle cx="9" cy="8" r="3.5"/><path d="M2 20c0-3.5 3-6 7-6s7 2.5 7 6"/><path d="M17 4.5a3.5 3.5 0 010 7M19 14.5c2 .8 3 2.5 3 5.5"/>',
   content: '<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/>',
   scripts: '<path d="M21 12a8 8 0 01-11.5 7.2L3 21l1.8-5.5A8 8 0 1121 12z"/>',
@@ -716,9 +730,9 @@ const ICON = {
   menu: '<path d="M3 6h18M3 12h18M3 18h18"/>'
 };
 const ic = n => `<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[n]}</svg>`;
-const NAVL = [['Lite', [['dash', 'Dashboard'], ['today', 'Today'], ['pipe', 'Pipeline'], ['partners', 'Network']]], ['Create', [['find', 'Find prospects'], ['content', 'Content'], ['scripts', 'Scripts']]]];
-const NAV = [['Run', [['dash', 'Dashboard'], ['today', 'Today'], ['pipe', 'Pipeline'], ['find', 'Find prospects'], ['partners', 'Network']]], ['Create', [['content', 'Content'], ['scripts', 'Scripts']]], ['Learn', [['roadmap', 'Roadmap'], ['lib', 'Playbooks'], ['progress', 'Progress'], ['review', 'Review']]]];
-const TITLES = { dash: 'Dashboard', today: 'Today', pipe: 'Pipeline', partners: 'Network', find: 'Find prospects', content: 'Content', scripts: 'Scripts', roadmap: 'Roadmap', lib: 'Playbooks', progress: 'Progress', review: 'Review' };
+const NAVL = [['Lite', [['dash', 'Dashboard'], ['today', 'Today'], ['batch', 'Batch'], ['pipe', 'Pipeline'], ['partners', 'Network']]], ['Create', [['find', 'Find prospects'], ['content', 'Content'], ['scripts', 'Scripts']]]];
+const NAV = [['Run', [['dash', 'Dashboard'], ['today', 'Today'], ['batch', 'Batch'], ['pipe', 'Pipeline'], ['find', 'Find prospects'], ['partners', 'Network']]], ['Create', [['content', 'Content'], ['scripts', 'Scripts']]], ['Learn', [['roadmap', 'Roadmap'], ['lib', 'Playbooks'], ['progress', 'Progress'], ['review', 'Review']]]];
+const TITLES = { dash: 'Dashboard', today: 'Today', batch: 'Batch', pipe: 'Pipeline', partners: 'Network', find: 'Find prospects', content: 'Content', scripts: 'Scripts', roadmap: 'Roadmap', lib: 'Playbooks', progress: 'Progress', review: 'Review' };
 
 function renderHeader() {
   const st = stats(), pb = S.settings.pb;
@@ -886,6 +900,7 @@ function vDash() {
   h += planNotices();
   h += `<div class="card askbox"><label class="l" for="ask_q">Ask your playbooks and Prospect CRM</label><div class="row"><input id="ask_q" class="grow" value="${esc(ui.ask)}" placeholder="What do I need to do today?" autocomplete="off"><button class="b p" data-act="ask">Ask</button></div><div class="chips">${['What do I need to do today?', 'Who do I follow up?', 'How am I tracking this week?', 'What should I post?', 'What is a Prospect CRM?'].map(x => `<button class="chip" data-act="askchip" data-q="${esc(x)}">${esc(x)}</button>`).join('')}</div></div>`;
   if (ui.ask) h += answer(ui.ask);
+  h += batchCard(t);
   h += bothHTML(t);
   h += `<h2>This week <small>by playbook</small></h2><div class="tiles">` +
     tile('Outreach', `${outreachOf(wk)}<small>/${tgt}</small>`, splitLine(k => outreachOf(wkPb(k))), 'progress') +
@@ -924,6 +939,7 @@ function vLiteDash() {
   const hr = new Date().getHours(), greet = hr < 12 ? 'Good morning' : hr < 18 ? 'Good afternoon' : 'Good evening';
   let h = `<div class="litebar"><span>✈ <b>Lite mode</b> · ${paused > 0 ? 'plan paused ' + paused + ' day' + (paused === 1 ? '' : 's') : 'plan paused'}</span><button class="b" data-act="mode" data-k="full">Back to full mode</button></div>`;
   h += `<div class="dhead"><div><h1>${greet}</h1><p class="sub" style="margin:0">${fmt(rt, { weekday: 'long', day: 'numeric', month: 'long' })} · Lite dashboard</p></div></div>`;
+  h += batchCard(rt);
   h += `<h2>Lite today across both playbooks</h2><div class="cols">` + PBS.map(k => {
     const L = LITE[k], mins = liteMins(rt, k), pct = Math.round(mins / 30 * 100), done = liteCoreDone(rt, k), next = L.core.find(c => !liteTick(rt, k, c));
     return `<div class="card bp"><div class="bph"><img class="pbl" src="img/${k}.png" alt="${esc(PB[k].name)}"><div class="grow"><b>${esc(PB[k].name)}</b><span class="d">${done ? 'Lite 30 done' : mins + ' of 30 minutes'}</span></div><div class="ring sm" style="--p:${pct}"><span>${pct}%</span></div></div>` +
@@ -1133,9 +1149,9 @@ function vRoadmap() {
 /* ---------- main render ---------- */
 function render() {
   const y = window.scrollY;
-  if (lite()) { if (!['dash', 'today', 'pipe', 'partners', 'find', 'content', 'scripts', 'lib'].includes(ui.tab)) ui.tab = 'today'; if (!['ideas', 'prompts'].includes(ui.ctab)) ui.ctab = 'ideas'; }
+  if (lite()) { if (!['dash', 'today', 'batch', 'pipe', 'partners', 'find', 'content', 'scripts', 'lib'].includes(ui.tab)) ui.tab = 'today'; if (!['ideas', 'prompts'].includes(ui.ctab)) ui.ctab = 'ideas'; }
   seedPlan(); renderHeader();
-  try { $('#view').innerHTML = ({ dash: vDash, today: vToday, pipe: vPipe, partners: vPartners, find: vFind, content: vContent, scripts: vScripts, roadmap: vRoadmap, lib: vLib, progress: vProgress, review: vReview })[ui.tab](); }
+  try { $('#view').innerHTML = ({ dash: vDash, today: vToday, batch: vBatch, pipe: vPipe, partners: vPartners, find: vFind, content: vContent, scripts: vScripts, roadmap: vRoadmap, lib: vLib, progress: vProgress, review: vReview })[ui.tab](); }
   catch (e) { $('#view').innerHTML = '<div class="card">Something went wrong drawing this page: ' + esc(e.message) + '</div>'; console.error(e); }
   window.scrollTo(0, y);
 }
@@ -1196,6 +1212,19 @@ document.addEventListener('click', e => {
       else ui.tab = to;
       save(); render(); window.scrollTo(0, 0); return;
     }
+    case 'batchstart': {
+      const nm = val('bn_name') || nextBatchName(); if (S.batch.cur) S.batch.hist.push(Object.assign({}, S.batch.cur, { end: today() }));
+      S.batch.cur = { id: uid(), name: nm, pb: val('bn_pb') || 'per', persona: val('bn_persona') || 'Mixed', industry: val('bn_ind'), filter: val('bn_filter'), start: mondayOf(val('bn_start') || nextMonday()) };
+      ui.bedit = false; ui.bres = null; ui.paste = ''; ui.pmap = {}; toast(nm + ' started'); save(); render(); window.scrollTo(0, 0); return;
+    }
+    case 'batchsave': { const c = S.batch.cur; if (!c) return; c.name = val('bn_name') || c.name; c.pb = val('bn_pb') || c.pb; c.persona = val('bn_persona') || c.persona; c.industry = val('bn_ind'); c.filter = val('bn_filter'); c.start = mondayOf(val('bn_start') || c.start); ui.bedit = false; toast('Batch saved'); save(); render(); return; }
+    case 'batchedit': ui.bedit = b.dataset.k === '1'; render(); return;
+    case 'batchend': { if (!confirm('End this batch now? Its results stay in Batch results.')) return; S.batch.hist.push(Object.assign({}, S.batch.cur, { end: today() })); S.batch.cur = null; ui.bres = null; save(); render(); return; }
+    case 'bimport': act(bimport); return;
+    case 'bclear': ui.paste = ''; ui.pmap = {}; ui.bmapOpen = false; render(); return;
+    case 'bcopyids': if (ui.bres) copy(ui.bres.ids.join('\n'), b); return;
+    case 'copyheads': copy(SHEET_HEAD.join('\t'), b); return;
+    case 'dnc': { const p = prospect(id); if (!p || !confirm('Mark ' + p.name + ' as do not contact? They leave your follow-ups. Remember to set Status = Do not contact in your Sheet too.')) return; p.dnc = true; p.next = ''; setStage(p, 'Lost'); toast('Marked do not contact'); save(); render(); return; }
     case 'nextidea': ui.lo++; render(); return;
     case 'pubidea': { const st = idState(id), was = st.status; st.status = 'Published'; if (was !== 'Published' && !st.counted) { bump('post', 1, today(), (ideaById(id) || {}).pb); st.counted = true; } toast('Marked published'); evalBadges(false); save(); render(); return; }
     case 'rsopen': ui.rs = true; render(); return;
@@ -1306,6 +1335,9 @@ document.addEventListener('change', e => {
   const b = e.target.closest('[data-act]'); if (!b) return;
   const a = b.dataset.act, id = b.dataset.id, t = today(), pb = S.settings.pb;
   if (a === 'pbf') { ui.pbf = b.value; render(); return; }
+  if (a === 'bmap') { ui.pmap[b.dataset.h] = b.value; ui.bmapOpen = true; const v = $('#bpv'); if (v) v.innerHTML = bpreviewHTML(); return; }
+  if (a === 'bset') { const n = Math.max(1, Math.min(50, parseInt(b.value, 10) || 15)); S.settings[b.dataset.f] = n; save(); render(); return; }
+  if (a === 'bminimal') { S.settings.minimal = b.checked; save(); return; }
   if (a === 'dpick') { ui.date = !b.value || b.value === today() ? '' : b.value; render(); return; }
   if (a === 'gmetric') { const h = $('#g_hint'); if (h) h.textContent = METRIC_HELP[b.value] || ''; return; }
   if (a === 'sf') { ui.sf = b.value; render(); return; }
@@ -1341,6 +1373,7 @@ document.addEventListener('change', e => {
 
 document.addEventListener('input', e => {
   const id = e.target.id;
+  if (id === 'bpaste') { ui.paste = e.target.value; ui.bres = null; const v = $('#bpv'); if (v) v.innerHTML = bpreviewHTML(); return; }
   if (id === 'q') { ui.q = e.target.value; const l = $('#plist'); if (l) { l.innerHTML = plist(); $('#pcount').textContent = filtered().length; } return; }
   if (id === 'libq') { ui.libQ = e.target.value; ui.focus = null; if (tokens(ui.libQ).length) ui.libSec = ui.libSec === 'all' ? 'all' : ''; const l = $('#libbody'); if (l) l.innerHTML = libBody(); return; }
   if (id === 'sq') { ui.sq = e.target.value; const l = $('#slist'); if (l) l.innerHTML = scriptsList(); return; }
@@ -1473,6 +1506,7 @@ function vLite() {
   if (past) h += `<div class="notice">Looking back at ${fmt(t)}. Tick anything you did that day.</div>`;
   if (fut) h += `<div class="notice">Planning view for ${fmt(t)}. Add tasks for that day and see what is due. Ticking opens on the day.</div>`;
   h += fut ? `<div class="card hero"><div class="txt"><b>${fmt(t, { weekday: 'long', day: 'numeric', month: 'long' })}</b><span class="d">Your Lite 30 will be: ${L.core.map(c => esc(c[1])).join(', ')}.</span></div></div>` : `<div class="card hero"><div class="ring" style="--p:${pct}"><span>${pct}%</span></div><div class="txt"><b>${full ? 'Lite core done' : mins + ' of 30 minutes'}</b><span class="d">${next ? 'Next: ' + esc(next[1]) + ' (' + next[2] + ' min)' : 'Everything essential is done. Optional extras below keep the momentum going.'}</span><div class="chips"><span class="chip">🔥 ${st.streak}-day streak</span><span class="chip">⭐ ${liteXP(t)} Lite XP ${isT ? 'today' : ''}</span><span class="chip">Level ${st.lv}</span></div></div></div>`;
+  if (isT) h += batchCard(t);
   h += `<h2>Lite 30 <small>${esc(P.name)}</small></h2>` + bar(mins, 30, full) + L.core.map(c => row(c, false)).join('');
   h += `<h2>Optional +30</h2>` + L.extra.map(c => row(c, true)).join('');
   const ck4 = pb === 'nudge' ? ['sent', 'reply', 'call', 'post'] : ['req', 'reply', 'call', 'post'], dn = (S.days[t] || { n: {} }).n;
@@ -1492,6 +1526,182 @@ function vLite() {
   h += `<h2>Badges</h2><div class="card"><div class="chips" style="margin:0">${bd.length ? bd.map(x => `<span class="chip" title="${esc(x[3])}">${x[1]} ${x[2]}</span>`).join('') : '<span class="d">Finish a Lite day to earn your first Lite badge.</span>'}</div></div>`;
   h += `<p class="d" style="margin-top:12px">Lite days never touch your 90-day plan. Switching back to full mode picks the plan up exactly where you left it.</p>`;
   return h;
+}
+
+function batchName(bid) { const c = S.batch.cur; if (c && c.id === bid) return c.name; const h = S.batch.hist.find(x => x.id === bid); return h ? h.name : 'Batch'; }
+/* ---------- BATCH: weekly themed batch, daily 15, paste import ---------- */
+const BFIELDS = [
+  ['id', 'ID', ['id', 'sid', 'row id', 'record id', 'contact id', 'uid', 'unique id']],
+  ['name', 'Full name', ['name', 'full name', 'contact', 'contact name']],
+  ['first', 'First name', ['first name', 'firstname', 'first', 'given name']],
+  ['last', 'Last name', ['last name', 'lastname', 'surname', 'last', 'family name']],
+  ['biz', 'Business', ['business', 'company', 'organisation', 'organization', 'business name', 'company name', 'agency', 'employer']],
+  ['role', 'Role', ['role', 'title', 'job title', 'position']],
+  ['industry', 'Industry', ['industry', 'sector', 'category']],
+  ['persona', 'Persona', ['persona', 'contact type', 'type']],
+  ['playbook', 'Playbook', ['playbook', 'brand', 'lead playbook']],
+  ['track', 'Track (Sell or Refer)', ['track']],
+  ['email', 'Email', ['email', 'email address', 'e mail']],
+  ['emailtype', 'Email type', ['email type', 'email basis', 'emailtype']],
+  ['phone', 'Phone', ['phone', 'mobile', 'phone number', 'telephone']],
+  ['li', 'LinkedIn URL', ['linkedin', 'linkedin url', 'linkedin profile', 'li', 'linkedin link']],
+  ['city', 'City', ['city', 'location', 'region']],
+  ['source', 'Source', ['source', 'list source', 'origin']],
+  ['status', 'Status', ['status']],
+  ['notes', 'Notes', ['notes', 'note', 'comments']]
+];
+const SHEET_HEAD = ['ID', 'Batch', 'Added', 'Added date', 'Name', 'First name', 'Last name', 'Business', 'Role', 'Industry', 'Persona', 'Playbook', 'Track', 'Email', 'Email type', 'Phone', 'LinkedIn', 'City', 'Source', 'Status', 'Notes'];
+const bnorm = s => String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+const BPERSONAS = ['Agency owners', 'Business owners', 'Senior creative staff', 'Mixed'];
+function batchState() { const b = S.batch.cur; if (!b) return 'none'; return today() <= addD(b.start, 6) ? 'live' : 'ended'; }
+function batchN() { return lite() ? (S.settings.liteN || 5) : (S.settings.dailyN || 15); }
+function batchRecs(bid) { return S.prospects.filter(p => p.bid === bid).concat(S.partners.filter(p => p.bid === bid)); }
+function addedOn(d) { const b = S.batch.cur; if (!b) return 0; return batchRecs(b.id).filter(p => p.created === d).length; }
+function nextBatchName() { const nums = S.batch.hist.concat(S.batch.cur ? [S.batch.cur] : []).map(x => parseInt((String(x.name).match(/(\d+)\s*$/) || [])[1], 10)).filter(n => n > 0); return 'Batch ' + (nums.length ? Math.max(...nums) + 1 : S.batch.hist.length + (S.batch.cur ? 1 : 0) + 1); }
+function nextMonday() { const t = today(); return dow(t) === 6 || dow(t) === 0 ? addD(mondayOf(t), 7) : mondayOf(t); }
+function bstats(list) {
+  const idx = p => STAGES.indexOf(p.stage), pr = list.filter(p => p.stage !== undefined);
+  return { added: list.length, contacted: pr.filter(p => p.touches > 0).length, replied: pr.filter(p => idx(p) >= 2 && idx(p) <= 7).length, calls: pr.filter(p => idx(p) >= 3 && idx(p) <= 7).length, won: pr.filter(p => p.stage === 'Won').length, refer: list.length - pr.length };
+}
+function parseTable(text) {
+  text = String(text || '').replace(/\r\n?/g, '\n').replace(/^\n+/, '');
+  if (!text.trim()) return [];
+  const d = text.split('\n')[0].includes('\t') ? '\t' : ',', rows = []; let row = [], cell = '', q = false;
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    if (q) { if (ch === '"') { if (text[i + 1] === '"') { cell += '"'; i++; } else q = false; } else cell += ch; }
+    else if (ch === '"' && cell === '') q = true;
+    else if (ch === d) { row.push(cell); cell = ''; }
+    else if (ch === '\n') { row.push(cell); rows.push(row); row = []; cell = ''; }
+    else cell += ch;
+  }
+  row.push(cell); rows.push(row);
+  return rows.filter(r => r.some(c => c.trim()));
+}
+function bclass(c) {
+  const cur = S.batch.cur, per = bnorm(c.persona + ' ' + c.role), pbn = bnorm(c.playbook), refer = /refer|stakeholder|introduc/.test(bnorm(c.track));
+  let pb = /optimai/.test(pbn) ? 'optimai' : /nudge/.test(pbn) ? 'nudge' : /both/.test(pbn) ? 'both' : '';
+  if (refer) pb = pb || 'both';
+  else {
+    if (!pb || pb === 'both') pb = cur && PB[cur.pb] ? cur.pb : (/agency|creative|designer|art director|brand|marketing/.test(per) ? 'nudge' : 'optimai');
+  }
+  const et = bnorm(c.emailtype), mailOk = !!c.email && /published|public|role/.test(et) && !/not |unknown|personal/.test(et + ' ');
+  return { kind: refer ? 'refer' : 'sell', pb, mail: !c.email ? '' : mailOk ? 'ok' : 'no' };
+}
+function bprep() {
+  const rows = parseTable(ui.paste);
+  if (rows.length < 2) return { rows, headers: [], map: [], items: [], n: rows.length };
+  const headers = rows[0].map(h => h.trim()), saved = S.settings.map || {};
+  const map = headers.map(h => { const k = bnorm(h); if (ui.pmap[k] !== undefined) return ui.pmap[k]; if (saved[k] !== undefined) return saved[k]; const f = BFIELDS.find(x => x[2].includes(k)); return f ? f[0] : ''; });
+  const all = S.prospects.concat(S.partners), emails = new Set(all.map(p => (p.email || '').toLowerCase()).filter(Boolean)), nbs = new Set(all.map(p => bnorm(p.name + ' ' + (p.biz || '')))), inPaste = new Set(), items = [];
+  rows.slice(1, 301).forEach((r, ri) => {
+    const c = {}; map.forEach((f, i) => { if (f && c[f] === undefined) c[f] = (r[i] || '').trim(); });
+    c.name = c.name || [c.first, c.last].filter(Boolean).join(' ');
+    const it = { c, ri: ri + 2, st: 'ok', why: '' }, key = c.id || ((c.email || '').toLowerCase()) || bnorm(c.name + ' ' + (c.biz || ''));
+    if (!c.name) { it.st = 'bad'; it.why = 'No name'; }
+    else if (/do not contact|dnc|unsub|dead|inactive|bounce|invalid|opt.?out/i.test(c.status || '')) { it.st = 'blocked'; it.why = c.status; }
+    else if ((c.id && S.batch.seen[c.id]) || (c.email && emails.has(c.email.toLowerCase())) || nbs.has(bnorm(c.name + ' ' + (c.biz || ''))) || inPaste.has(key)) { it.st = 'dup'; it.why = 'Already added'; }
+    inPaste.add(key); Object.assign(it, bclass(c)); items.push(it);
+  });
+  return { rows, headers, map, items, n: rows.length - 1, capped: rows.length - 1 > 300 };
+}
+function bform(b, isNew) {
+  const v = b || { name: nextBatchName(), pb: 'per', persona: 'Business owners', industry: '', filter: '', start: nextMonday() };
+  return `<div class="form"><div><label class="l" for="bn_name">Batch name</label><input id="bn_name" value="${esc(v.name)}"></div>
+ <div><label class="l" for="bn_persona">Who is in it</label><select id="bn_persona">${BPERSONAS.map(x => `<option ${v.persona === x ? 'selected' : ''}>${x}</option>`).join('')}</select></div>
+ <div><label class="l" for="bn_pb">Playbook</label><select id="bn_pb"><option value="per" ${v.pb === 'per' ? 'selected' : ''}>Per contact (Playbook column)</option><option value="optimai" ${v.pb === 'optimai' ? 'selected' : ''}>OptimAI</option><option value="nudge" ${v.pb === 'nudge' ? 'selected' : ''}>Nudge Digital</option></select></div>
+ <div><label class="l" for="bn_ind">Industry or focus</label><input id="bn_ind" value="${esc(v.industry)}" placeholder="recruitment, accounting, SaaS…"></div>
+ <div><label class="l" for="bn_start">Week starts (Monday)</label><input id="bn_start" type="date" value="${v.start}"></div>
+ <div><label class="l" for="bn_filter">Sheet filter (what to search for)</label><input id="bn_filter" value="${esc(v.filter)}" placeholder="Batch is “${esc(v.name)}” and Added is No"></div></div>
+ <button class="b p" data-act="${isNew ? 'batchstart' : 'batchsave'}">${isNew ? 'Start this batch' : 'Save changes'}</button>${isNew ? '' : '<button class="b" data-act="batchedit" data-k="0">Cancel</button>'}`;
+}
+function batchCard(t) {
+  const st = batchState(), N = batchN(), b = S.batch.cur;
+  if (st !== 'live') return `<div class="card batchc"><div class="row"><div class="grow"><b>${st === 'ended' ? esc(b.name) + ' has ended' : 'No batch set'}</b><span class="d">${st === 'ended' ? 'Start this week’s batch so today’s ' + N + ' has something to work from.' : 'A batch is the themed set of contacts you work for one week. Set one up, then add ' + N + ' a day from your Sheet.'}</span></div><button class="b p" data-act="tab" data-k="batch">Set up this week’s batch</button></div></div>`;
+  const n = addedOn(t), done = n >= N, wk = batchRecs(b.id).length, per = b.pb === 'per' ? 'Both playbooks' : PB[b.pb].name;
+  return `<div class="card batchc ${done ? 'ok' : ''}"><div class="row"><div class="grow"><b>Today’s ${N} · ${esc(b.name)}</b><span class="d">${esc(b.persona)}${b.industry ? ' · ' + esc(b.industry) : ''} · ${esc(per)} · ${wk} added this week</span></div><span class="chip">${n} of ${N}</span></div>${bar(n, N, done)}
+ <p class="d" style="margin:8px 0 0"><b>In your Sheet:</b> ${esc(b.filter || 'Batch is “' + b.name + '” and Added is No')}. Take the next ${N}, copy the rows with the header row, then paste them in.</p>
+ <div class="row" style="margin-top:8px"><button class="b p" data-act="tab" data-k="batch">${done ? 'Add more' : 'Paste today’s ' + N}</button></div></div>`;
+}
+function bpreviewHTML() {
+  const P_ = bprep();
+  if (!ui.paste.trim()) return '<p class="d">Paste your rows here. Include the header row.</p>';
+  if (P_.n < 1) return '<div class="notice">Paste the header row plus at least one contact row.</div>';
+  const has = f => P_.map.includes(f), okN = P_.items.filter(i => i.st === 'ok'), cnt = s => P_.items.filter(i => i.st === s).length;
+  let h = '';
+  if (!has('name') && !(has('first') || has('last'))) h += '<div class="notice">Map a Name (or First and Last name) column below.</div>';
+  h += `<div class="chips" style="margin:6px 0"><span class="chip on">${okN.length} ready</span>${cnt('dup') ? `<span class="chip">${cnt('dup')} already added</span>` : ''}${cnt('blocked') ? `<span class="chip">${cnt('blocked')} skipped (dead or do not contact)</span>` : ''}${cnt('bad') ? `<span class="chip">${cnt('bad')} no name</span>` : ''}</div>`;
+  if (P_.capped) h += '<div class="notice">Only the first 300 rows are read. A batch is meant to be about ' + (batchN()) + ' a day.</div>';
+  else if (okN.length > batchN() * 2) h += `<div class="notice">That is ${okN.length} contacts, well over today’s ${batchN()}. Fine if you are catching up, otherwise paste fewer.</div>`;
+  h += `<details class="more" ${okN.length && !ui.bmapOpen ? '' : 'open'}><summary>Column mapping (remembered for next time)</summary><div class="mbody"><div class="form">${P_.headers.map((hd, i) => `<div><label class="l">${esc(hd || 'Column ' + (i + 1))}</label><select data-act="bmap" data-h="${esc(bnorm(hd))}"><option value="">Ignore</option>${BFIELDS.map(f => `<option value="${f[0]}" ${P_.map[i] === f[0] ? 'selected' : ''}>${f[1]}</option>`).join('')}</select></div>`).join('')}</div></div></details>`;
+  if (P_.items.length) h += `<div class="tw"><table class="lt"><thead><tr><th>Row</th><th>Name</th><th>Business</th><th>Where</th><th>Email</th><th></th></tr></thead><tbody>${P_.items.slice(0, 20).map(i => `<tr><td>${i.ri}</td><td>${esc(i.c.name || '—')}</td><td>${esc(i.c.biz || '')}</td><td>${i.kind === 'refer' ? 'Network' : esc(PB[i.pb].name.split(' ')[0])}</td><td>${i.mail === 'ok' ? 'Can email' : i.mail === 'no' ? 'LinkedIn only' : '—'}</td><td>${i.st === 'ok' ? '✔' : '<span class="d">' + esc(i.why) + '</span>'}</td></tr>`).join('')}</tbody></table></div>${P_.items.length > 20 ? `<p class="d">Showing 20 of ${P_.items.length}.</p>` : ''}`;
+  return h;
+}
+function vBatch() {
+  const st = batchState(), b = S.batch.cur, N = batchN(), t = today(), hist = S.batch.hist;
+  let h = `<p class="sub" style="margin-top:12px">Your master list lives in your Google Sheet. Each week you run one themed <b>batch</b>, and each day you paste that day’s ${S.settings.dailyN || 15} contacts in here. Only the contacts you paste ever reach this app.</p>`;
+  if (st === 'live' && !ui.bedit) {
+    const recs = batchRecs(b.id), s = bstats(recs), n = addedOn(t), wkT = (S.settings.dailyN || 15) * 5;
+    h += `<div class="card batchc"><div class="row"><div class="grow"><h2 style="margin:0">${esc(b.name)}</h2><span class="d">${fmt(b.start)} to ${fmt(addD(b.start, 6))} · ${esc(b.persona)}${b.industry ? ' · ' + esc(b.industry) : ''} · ${b.pb === 'per' ? 'Both playbooks' : esc(PB[b.pb].name)}</span></div><button class="b" data-act="batchedit" data-k="1">Edit</button><button class="b x" data-act="batchend">End batch</button></div>
+ <p class="d" style="margin:8px 0 0"><b>Sheet filter:</b> ${esc(b.filter || 'Batch is “' + b.name + '” and Added is No')}</p>
+ <div class="row" style="margin-top:8px"><span class="chip">Today ${n} of ${N}</span><span class="chip">This week ${recs.length} of ${wkT}</span></div>${bar(recs.length, wkT, recs.length >= wkT)}</div>`;
+  } else if (st === 'live' && ui.bedit) h += `<h2>Edit ${esc(b.name)}</h2>` + bform(b, false);
+  else h += `<h2>${st === 'ended' ? esc(b.name) + ' has ended. Start the next batch' : 'Start your first batch'}</h2>` + bform(null, true);
+  h += `<h2>Add today’s ${N} <small>paste from your Sheet</small></h2>`;
+  if (st !== 'live') h += '<div class="notice">Start this week’s batch first, then paste contacts into it.</div>';
+  else {
+    h += `<ol class="d" style="margin:0 0 8px;padding-left:18px"><li>In your Sheet, filter <b>${esc(b.filter || 'Batch is “' + b.name + '” and Added is No')}</b>.</li><li>Select the header row and the next ${N} rows, and copy.</li><li>Paste below, check the preview, and press Import.</li><li>Back in the Sheet, set <b>Added = Yes</b> for those rows.</li></ol>
+ <textarea id="bpaste" aria-label="Paste rows from your Sheet" placeholder="Paste rows from Google Sheets here (header row first)…" style="min-height:120px">${esc(ui.paste)}</textarea><div id="bpv">${bpreviewHTML()}</div>
+ <div class="row" style="margin-top:8px"><button class="b p" data-act="bimport">Import</button><button class="b" data-act="bclear">Clear</button></div>`;
+  }
+  const r = ui.bres;
+  if (r) h += `<div class="card batchc ok" style="margin-top:12px"><b>Imported ${r.sell + r.refer} contact${r.sell + r.refer === 1 ? '' : 's'}</b><span class="d">${r.sell} to Pipeline${r.refer ? ', ' + r.refer + ' to Network' : ''}${r.dup ? ' · ' + r.dup + ' skipped as already added' : ''}${r.blocked ? ' · ' + r.blocked + ' skipped (dead or do not contact)' : ''}${r.bad ? ' · ' + r.bad + ' without a name' : ''}.</span>${r.ids.length ? `<p style="margin:8px 0 4px"><b>Now in your Sheet:</b> set <b>Added = Yes</b> for these ${r.ids.length} IDs.</p><div class="row"><button class="b" data-act="bcopyids">Copy the IDs</button></div>` : '<p class="d" style="margin:8px 0 0">These rows had no ID column, so mark them Added = Yes by name.</p>'}</div>`;
+  /* results */
+  const sell = S.prospects.filter(p => p.bid), refs = S.partners.filter(p => p.bid), all = sell.concat(refs);
+  h += `<h2>Batch results</h2>`;
+  if (!all.length && !hist.length) h += '<div class="card d">Results appear here once you have added your first contacts.</div>';
+  else {
+    const row = (name, list, extra) => { const s = bstats(list); return `<tr><td>${esc(name)}${extra || ''}</td><td>${s.added}</td><td>${s.contacted}</td><td>${s.replied}</td><td>${s.calls}</td><td>${s.won}</td></tr>`; };
+    const head = '<thead><tr><th></th><th>Added</th><th>Contacted</th><th>Replied</th><th>Calls</th><th>Won</th></tr></thead>';
+    const bs = (S.batch.cur ? [S.batch.cur] : []).concat(hist.slice().reverse());
+    h += `<div class="card"><b>By batch</b><div class="tw"><table class="lt">${head}<tbody>${bs.map(x => row(x.name, batchRecs(x.id), x === S.batch.cur ? ' <span class="pill">Current</span>' : '')).join('')}</tbody></table></div></div>`;
+    const grp = f => { const m = {}; all.forEach(p => { const k = f(p) || 'Not set'; (m[k] = m[k] || []).push(p); }); return Object.entries(m).sort((a, c) => c[1].length - a[1].length); };
+    h += `<div class="cols"><div class="card"><b>By persona</b><div class="tw"><table class="lt">${head}<tbody>${grp(p => p.persona).map(([k, l]) => row(k, l)).join('')}</tbody></table></div></div><div class="card"><b>By industry</b><div class="tw"><table class="lt">${head}<tbody>${grp(p => p.industry).slice(0, 12).map(([k, l]) => row(k, l)).join('')}</tbody></table></div></div></div>`;
+    const lh = { total: Object.keys(S.batch.seen).length, untouched: sell.filter(p => !p.touches && p.stage === 'Discovered').length, dnc: sell.filter(p => p.dnc).length };
+    h += `<div class="card"><b>List health</b><div class="chips"><span class="chip">${lh.total} contacts pulled in so far</span><span class="chip">${lh.untouched} not yet touched</span><span class="chip">${lh.dnc} do not contact</span></div><p class="d" style="margin:6px 0 0">Mark dead or do-not-contact people in your Sheet too, so they never come up in a batch again.</p></div>`;
+  }
+  /* setup */
+  h += `<h2>Sheet setup and settings</h2><details class="more"><summary>Columns to add to your master Sheet</summary><div class="mbody"><p class="d">Row 1 of your Sheet should have these headings. Only ID, Name (or First and Last) and a way to reach them are essential; the rest make batches and reporting work.</p><p><code>${SHEET_HEAD.join(' · ')}</code></p><div class="row"><button class="b" data-act="copyheads">Copy the header row</button></div>
+ <ul class="d"><li><b>ID</b>: a unique number per row. It stops the same person being added twice.</li><li><b>Added</b>: Yes or No. Filter to No each day.</li><li><b>Playbook</b>: OptimAI or Nudge (blank uses the batch default).</li><li><b>Track</b>: Sell or Refer. Refer sends them to Network as a stakeholder or introducer.</li><li><b>Email type</b>: type “published” only for a business address the person publishes for their role. Anything else is treated as LinkedIn only.</li><li><b>Status</b>: Dead or Do not contact rows are skipped on import.</li></ul></div></details>
+ <div class="card"><div class="form"><div><label class="l" for="s_n">Contacts per day</label><input id="s_n" type="number" min="1" max="50" inputmode="numeric" data-act="bset" data-f="dailyN" value="${S.settings.dailyN || 15}"></div><div><label class="l" for="s_l">Contacts per day in Lite mode</label><input id="s_l" type="number" min="1" max="50" inputmode="numeric" data-act="bset" data-f="liteN" value="${S.settings.liteN || 5}"></div></div>
+ <label class="chk" style="margin-top:8px"><input type="checkbox" data-act="bminimal" ${S.settings.minimal ? 'checked' : ''}><span class="t"><b>Keep email and phone out of this app</b><span class="d">Imports skip those two columns. Name, business, role and LinkedIn still come in. Copy the email from your Sheet when you send.</span></span></label>
+ <p class="d" style="margin:8px 0 0">Privacy: this app is not connected to your Sheet. It only holds the rows you paste. Keep the master Sheet private, and keep the app’s password on.</p></div>`;
+  return h;
+}
+function bimport() {
+  const t = today(), b = S.batch.cur;
+  if (batchState() !== 'live') { toast('Start this week’s batch first'); return false; }
+  const P_ = bprep(), ok = P_.items.filter(i => i.st === 'ok');
+  if (!ok.length) { toast('Nothing new to import'); return false; }
+  S.settings.map = Object.assign({}, S.settings.map); P_.headers.forEach((hd, i) => { S.settings.map[bnorm(hd)] = P_.map[i]; });
+  const minimal = !!S.settings.minimal, ids = [], res = { sell: 0, refer: 0, dup: P_.items.filter(i => i.st === 'dup').length, blocked: P_.items.filter(i => i.st === 'blocked').length, bad: P_.items.filter(i => i.st === 'bad').length, ids };
+  const perPb = {};
+  ok.forEach(i => {
+    const c = i.c, email = minimal ? '' : c.email || '', phone = minimal ? '' : c.phone || '', li = c.li || '';
+    const base = { id: uid(), name: c.name, biz: c.biz || '', role: c.role || '', persona: c.persona || '', industry: c.industry || '', city: c.city || '', sid: c.id || '', bid: b.id, email, phone, li, created: t };
+    if (c.id) { S.batch.seen[c.id] = t; ids.push(c.id); }
+    if (i.kind === 'refer') {
+      S.partners.unshift(Object.assign(base, { type: /creative|designer|director/i.test(c.persona + ' ' + c.role) ? 'Introducer' : 'Other stakeholder', pb: i.pb, next: '', sent: 0, rec: 0, last: '', note: c.notes || '' }));
+      res.refer++;
+    } else {
+      const P = PB[i.pb], ch = !li && i.mail === 'ok' ? 'Email' : 'LinkedIn';
+      const p = Object.assign(base, { pb: i.pb, seg: c.industry || c.persona || P.segs[P.segs.length - 1], src: c.source || ('List: ' + b.name), sig: '', score: '', ch, basis: i.mail === 'ok' ? 'Role address published' : BASIS[0], mail: i.mail, stage: 'Discovered', touches: 0, next: t, note: c.notes || '', hist: [{ stage: 'Discovered', date: t }] });
+      S.prospects.unshift(p); perPb[i.pb] = (perPb[i.pb] || 0) + 1; res.sell++;
+    }
+  });
+  Object.keys(perPb).forEach(k => bump('res', perPb[k], t, k));
+  ui.bres = res; ui.paste = ''; ui.pmap = {};
+  toast('Imported ' + (res.sell + res.refer) + ' contacts');
 }
 
 /* ---------- start ---------- */

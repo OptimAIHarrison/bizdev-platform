@@ -82,3 +82,18 @@ Without the volume, data resets on every deploy. Without `APP_PASSWORD`, anyone 
 - Dates use the device's local timezone (Melbourne for you).
 - Single-user app. If two devices edit at the same time, the most recent save wins.
 - `Review > Download backup` exports everything as JSON.
+
+
+## Batch (working a large contact list)
+
+For a big master list kept in Google Sheets. The app is not connected to the Sheet and never holds the whole list. You pull in only what you work.
+
+- **Weekly batch**: a themed set (for example "Batch 7: recruitment agency owners") that changes every week. Set it on the Batch page, with the Sheet filter to use. Past batches are archived with their results.
+- **Daily 15** (5 in Lite mode, both adjustable): Today, Lite and the dashboards show the day's target and the filter to search for. Copy the header row plus the day's rows from the Sheet, paste into the Batch page, check the preview and import.
+- **Column mapping** is automatic and remembered. Duplicates are skipped by ID, email and name plus business. Dead or Do not contact rows are skipped.
+- **Routing**: Playbook column (or the batch default) decides OptimAI or Nudge. Track = Refer sends a contact to Network as a stakeholder or introducer instead of Pipeline.
+- **Email rule**: only contacts whose Email type says "published" are marked as email-clearable. Everyone else is LinkedIn only and their address is shown but not linked. A "Mark do not contact" button removes someone from all follow-ups.
+- **Privacy**: an option keeps email and phone out of the app entirely.
+- **Results** by batch, persona and industry, plus list health.
+
+Suggested Sheet columns: ID, Batch, Added, Added date, Name, First name, Last name, Business, Role, Industry, Persona, Playbook, Track, Email, Email type, Phone, LinkedIn, City, Source, Status, Notes. The Batch page has a button that copies this header row.
