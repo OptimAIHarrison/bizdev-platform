@@ -97,3 +97,17 @@ For a big master list kept in Google Sheets. The app is not connected to the She
 - **Results** by batch, persona and industry, plus list health.
 
 Suggested Sheet columns: ID, Batch, Added, Added date, Name, First name, Last name, Business, Role, Industry, Persona, Playbook, Track, Email, Email type, Phone, LinkedIn, City, Source, Status, Notes. The Batch page has a button that copies this header row.
+
+## Daily blocks and the LinkedIn Challenge
+
+A standard day is 135 minutes in five blocks, shown on Today and as "Your day in blocks" on the Dashboard:
+
+| Block | Minutes | What it holds |
+|---|---|---|
+| Load & Qualify | 30 | Load today's 15 from your Sheet (ticks itself when the import reaches 15), then research and qualify them |
+| Core Outreach | 60 | Outreach, replies and follow-ups, conversations, stakeholders, Prospect CRM (per playbook) |
+| Stretch | up to 60 | Content, deeper stakeholder work and sales work on a 120-minute day |
+| LinkedIn Challenge | 30 | One 20-minute challenge task plus a 10-minute booster, with optional extras |
+| Wrap-up | 15 | Update prospects and stages, close the loop in your Sheet, tick the day and set tomorrow |
+
+The 90-day challenge lives in `public/challenge.js` (`window.LICH`). Mon/Tue/Thu/Fri show the next unfinished day, Wednesday is a wildcard (profile checklist first, then rotating wildcards), and each weekday adds a booster. Progress is stored in `S.li` and follows a pointer, so missed days never pile up. Shared block ticks are stored as `x:<id>` keys in each day. New rewards: XP per block, a 25 XP Full House bonus and nine new badges. Streaks still depend on Core Outreach only.

@@ -36,10 +36,9 @@ const PB = {
     name: 'OptimAI', tag: 'Workflow automation', max: 4, gaps: { 1: 4, 2: 6, 3: 11 },
     segs: ['Prof. services / agency', 'Trades', 'Other'],
     core: [
-      ['disc', 'Research and qualify', 15, 'Run today’s source below (LinkedIn saved search, Seek job ads, Google Maps for trades). Qualify 5 prospects and record one real signal each.'],
-      ['out', 'Outreach', 15, '5 to 8 LinkedIn requests, no pitch. Up to 3 emails to role-published addresses with your name, business address and an unsubscribe line.'],
-      ['fu', 'Replies and follow-ups', 10, 'Answer every new reply. Send follow-ups due today (day 4, 10, 21). Maximum 4 touches, then stop.'],
-      ['conv', 'Conversations', 10, 'Prep or hold a discovery call, send a post-call summary, or chase an open proposal.'],
+      ['out', 'Outreach', 20, '5 to 8 LinkedIn requests, no pitch. Up to 3 emails to role-published addresses with your name, business address and an unsubscribe line.'],
+      ['fu', 'Replies and follow-ups', 15, 'Answer every new reply. Send follow-ups due today (day 4, 10, 21). Maximum 4 touches, then stop.'],
+      ['conv', 'Conversations', 15, 'Prep or hold a discovery call, send a post-call summary, or chase an open proposal.'],
       ['part', 'Stakeholders and referrals', 5, 'One message, comment or reply to a stakeholder: a client, referral partner, introducer or partner prospect.'],
       ['trk', 'Prospect CRM', 5, 'Update every row touched (source, signal, channel, status, reply type, next action). Write tomorrow’s three actions.']],
     extra: [
@@ -78,9 +77,8 @@ const PB = {
     name: 'Nudge Digital', tag: 'Founder and agency outreach', max: 3, gaps: { 1: 4, 2: 6 },
     segs: ['Founder (funding, launch, hiring)', 'Agency partner', 'Program manager', 'Other'],
     core: [
-      ['res', 'Research and qualify', 10, 'Work today’s source from the weekly rhythm. Log a source link, the trigger and one observable gap for each prospect, then score it out of 100. Stop researching any one prospect after 10 minutes.'],
-      ['out', 'Outreach', 15, 'Send up to 5 personalised messages to prospects scoring 75+, each citing one specific verified observation. Email only to addresses published for that role, with your name, business, ABN and an unsubscribe line.'],
-      ['deals', 'Replies and follow-ups', 15, 'Replies, inbound enquiries and open opportunities first. Then follow-ups due today (day 4, day 10, then stop). Same-day recap after every call, quote within 2 working days. Reply to every message within 24 hours.'],
+      ['out', 'Outreach', 20, 'Send up to 5 personalised messages to prospects scoring 75+, each citing one specific verified observation. Email only to addresses published for that role, with your name, business, ABN and an unsubscribe line.'],
+      ['deals', 'Replies and follow-ups', 20, 'Replies, inbound enquiries and open opportunities first. Then follow-ups due today (day 4, day 10, then stop). Same-day recap after every call, quote within 2 working days. Reply to every message within 24 hours.'],
       ['rel', 'Stakeholders and referrals', 10, 'Comment on 3 posts from founders, agency owners or program managers on your list (a specific insight, not praise), or send one message to a stakeholder: a client, partner, referrer or introducer.'],
       ['crm', 'Prospect CRM', 10, 'Update every record touched (source link, score, consent basis, channel, status, next action and due date). Write tomorrow’s three priorities.']],
     extra: [
@@ -193,7 +191,6 @@ const LITE_LINKS = {
 };
 const FULL_LINKS = {
   optimai: {
-    disc: [BT, ['Search prompts', 'find', ''], ['Add in Pipeline', 'pipe', '']],
     out: [['Find people', 'find', 'LinkedIn people'], ['Outreach scripts', 'scripts', 'LinkedIn'], ['Email scripts', 'scripts', 'Email'], BT],
     fu: [['Reply scripts', 'scripts', 'Replies'], ['Who is due', 'pipe', '']],
     conv: [['Call scripts', 'scripts', 'Calls'], ['Objection scripts', 'scripts', 'Objections'], ['Pipeline', 'pipe', '']],
@@ -204,7 +201,6 @@ const FULL_LINKS = {
     sales: [['Call scripts', 'scripts', 'Calls'], ['Pipeline', 'pipe', '']]
   },
   nudge: {
-    res: [BT, ['Search prompts', 'find', ''], ['Add in Pipeline', 'pipe', '']],
     out: [['Find people', 'find', 'LinkedIn people'], ['Outreach scripts', 'scripts', 'LinkedIn'], ['Email scripts', 'scripts', 'Email'], BT],
     deals: [['Reply scripts', 'scripts', 'Replies'], ['Who is due', 'pipe', '']],
     rel: [['Network', 'partners', ''], ['Email scripts', 'scripts', 'Email']],
@@ -226,7 +222,7 @@ const BADGES = [
   ['first', '✨', 'First Spark', 'Add your first prospect', s => s.prospects >= 1],
   ['ten', '🧭', 'Pipeline Builder', '10 prospects tracked', s => s.prospects >= 10],
   ['fifty', '🏗️', 'Pipeline Machine', '50 prospects tracked', s => s.prospects >= 50],
-  ['core', '✅', 'Core Complete', 'Finish a full core 60', s => s.coreDays >= 1],
+  ['core', '✅', 'Core Complete', 'Finish the full Core Outreach 60', s => s.coreDays >= 1],
   ['full', '💪', 'Full Day', 'Core plus every extra in one day', s => s.fullDays >= 1],
   ['s3', '🔥', 'On a Roll', '3-day streak', s => s.best >= 3],
   ['s5', '🗓️', 'Perfect Week', '5-day streak', s => s.best >= 5],
@@ -252,11 +248,22 @@ const BADGES = [
   ['lite3', '🧳', 'Carry-on', '3 Lite days done', s => s.liteDays >= 3],
   ['lite7', '🌏', 'Jet Setter', '7 Lite days done', s => s.liteDays >= 7],
   ['litefull', '🌴', 'Beach Hustle', 'Lite core plus every optional in one day', s => s.liteFull >= 1],
+  ['fifteen', '🗂️', 'Fifteen', 'Import a full day of 15 from your Sheet', s => s.batch15 >= 1],
+  ['bweek', '📦', 'Batch Week', 'Load 75 contacts from one Batch', s => s.batchWeek >= 75],
+  ['ch1', '🔗', 'Challenge Accepted', 'Finish Day 1 of the LinkedIn Challenge', s => s.liDone >= 1],
+  ['ch10', '🔟', 'Ten Days In', '10 LinkedIn Challenge days done', s => s.liDone >= 10],
+  ['ch30', '📈', 'Thirty Days In', '30 LinkedIn Challenge days done', s => s.liDone >= 30],
+  ['ch60', '🏔️', 'Sixty Days In', '60 LinkedIn Challenge days done', s => s.liDone >= 60],
+  ['ch90', '👑', 'LinkedIn Legend', 'Finish all 90 LinkedIn Challenge days', s => s.liDone >= 90],
+  ['wrap5', '🧾', 'Closer of the Loop', 'Finish 5 Wrap-ups', s => s.wrapDays >= 5],
+  ['perfect', '🌟', 'Full House', 'Tick every block in a day', s => s.perfectDays >= 1],
   ['lv5', '☔', 'Rainmaker', 'Reach level 5', s => s.lv >= 5]
 ];
 
-const METRICS = Object.assign({ outreach: 'Outreach (all channels)' }, CT, { prospects: 'Prospects added', proposal: 'Proposals sent', won: 'Wins' });
+const METRICS = Object.assign({ outreach: 'Outreach (all channels)' }, CT, { prospects: 'Prospects added', loaded: 'Contacts loaded', lidays: 'Challenge days', proposal: 'Proposals sent', won: 'Wins' });
 const METRIC_HELP = {
+  loaded: 'Contacts imported from your Sheet on the Batch page. Ticking Load today’s 15 happens automatically when the import reaches your daily number.',
+  lidays: 'LinkedIn Challenge days you have marked done.',
   outreach: 'Counts every LinkedIn request, email and outreach message you log, from any channel.',
   res: 'Counts automatically each time you add a prospect on the Pipeline tab, plus anything you add with + on the Today scorecard. Use it for prospects researched and qualified.',
   req: 'LinkedIn connection requests. Counts when you add a LinkedIn prospect at a stage past Discovered, press Log touch on a first message, or use + on the scorecard.',
@@ -289,6 +296,8 @@ function norm(o) {
   s.settings.start = Object.assign({ optimai: s.settings.launchMon, nudge: s.settings.launchMon }, s.settings.start || {});
   s.lite = Object.assign({ on: false, since: '', days: {}, log: [] }, s.lite && typeof s.lite === 'object' ? s.lite : {});
   if (!s.lite.days || typeof s.lite.days !== 'object') s.lite.days = {}; if (!Array.isArray(s.lite.log)) s.lite.log = [];
+  s.li = Object.assign({ done: {}, skip: {}, prof: {}, wlog: {} }, s.li && typeof s.li === 'object' ? s.li : {});
+  ['done', 'skip', 'prof', 'wlog'].forEach(k => { if (!s.li[k] || typeof s.li[k] !== 'object' || Array.isArray(s.li[k])) s.li[k] = {}; });
   if (!s.d90 || typeof s.d90 !== 'object' || Array.isArray(s.d90)) s.d90 = {};
   if (!PB[s.settings.pb]) s.settings.pb = 'optimai';
   if (!Array.isArray(s.goals)) s.goals = defaultGoals();
@@ -375,6 +384,7 @@ function dayXP(date) {
     });
     Object.keys(d.n).forEach(k => { x += (XPC[k] || 0) * d.n[k]; });
   }
+  x += sharedXP(date);
   x += S.tasks.filter(t => t.done && t.doneOn === date).length * 5;
   return x;
 }
@@ -422,6 +432,8 @@ function range(period) {
 function metricVal(metric, period) {
   const [a, b] = range(period);
   if (metric === 'outreach') return outreachOf(sumRange(a, b));
+  if (metric === 'loaded') return S.prospects.concat(S.partners).filter(p => p.bid && p.created && p.created >= a && p.created <= b).length;
+  if (metric === 'lidays') return Object.values(S.li.done).filter(d => d >= a && d <= b).length;
   if (metric === 'prospects') return S.prospects.filter(p => p.created >= a && p.created <= b && p.created).length + (period === 'all' ? S.prospects.filter(p => !p.created).length : 0);
   if (metric === 'proposal' || metric === 'won') {
     const st = metric === 'won' ? 'Won' : 'Proposal sent';
@@ -433,6 +445,8 @@ function metricVal(metric, period) {
 function metricValPb(metric, period, pb) {
   const [a, b] = range(period), L = S.prospects.filter(p => p.pb === pb);
   if (metric === 'outreach') return outreachOf(sumRangePb(a, b, pb));
+  if (metric === 'loaded') return L.concat(S.partners.filter(p => p.pb === pb)).filter(p => p.bid && p.created && p.created >= a && p.created <= b).length;
+  if (metric === 'lidays') return Object.values(S.li.done).filter(d => d >= a && d <= b).length;
   if (metric === 'prospects') return L.filter(p => p.created && p.created >= a && p.created <= b).length;
   if (metric === 'proposal' || metric === 'won') {
     const st = metric === 'won' ? 'Won' : 'Proposal sent';
@@ -454,6 +468,7 @@ function stats() {
     reachedCall: S.prospects.filter(p => reached(p, 'Call booked')).length, reachedProp: S.prospects.filter(p => reached(p, 'Proposal sent')).length,
     won: S.prospects.filter(p => reached(p, 'Won')).length, outreach: (tot.req || 0) + (tot.email || 0) + (tot.sent || 0),
     partners: S.partners.length, referrals: S.partners.reduce((a, p) => a + (p.rec || 0), 0), reviews: wk,
+    liDone: liDoneCount(), loadDays: xDays('load'), wrapDays: xDays('upd') , perfectDays: Object.keys(S.days).filter(perfectDay).length, batch15: batchDay(batchN0()), batchWeek: batchWeekMax(),
     launch: Object.values(S.launch).filter(Boolean).length, goalsDone, published: Object.values(S.ideaState).filter(x => x.status === 'Published').length, scriptEdits: Object.keys(S.scriptEdits).length
   };
 }
@@ -481,7 +496,7 @@ function act(fn) {
   const r = fn(); if (r === false) return;
   const ax = calcXP();
   if (ax > bx) toast('+' + (ax - bx) + ' XP');
-  if (!bc && coreDone(t, pb)) { toast('🎉 Core 60 complete!'); confetti(); }
+  if (!bc && coreDone(t, pb)) { toast('🎉 Core Outreach complete!'); confetti(); }
   evalBadges(false); save(); render();
 }
 
@@ -531,7 +546,7 @@ function dueList(date) {
 function vToday() {
   if (lite()) return vLite();
   const rt = today(), t = vdate(), isT = t === rt, fut = t > rt, past = t < rt, pb = S.settings.pb, P = PB[pb], d = S.days[t] || { c: {}, n: {} }, st = stats();
-  const mins = coreMins(t, pb), pct = Math.round(mins / 60 * 100), full = P.core.every(c => d.c[ck(pb, c[0])]);
+  const mins = coreMins(t, pb), dm = dayMins(t, pb), pct = Math.round(dm / DAY_TOTAL * 100), full = P.core.every(c => d.c[ck(pb, c[0])]);
   const nxt = nextWorking(t), plan = S.plan[nxt] || ['', '', ''], pi = planInfo(pb, t);
   const tasks = tasksFor(t), open = tasks.filter(x => !x.done).length;
   const due = isT || fut ? dueList(t) : [];
@@ -541,10 +556,9 @@ function vToday() {
  <div class="row" style="margin:6px 0 10px"><label class="l" for="dpick" style="margin:0">Go to date</label><input id="dpick" type="date" data-act="dpick" value="${t}" style="width:auto">${isT ? '' : '<button class="b p" data-act="dtoday">Back to today</button>'}</div>`;
   if (past) h += `<div class="notice">Looking back at ${fmt(t)}. You can still tick things you did that day and the totals will update.</div>`;
   if (fut) h += `<div class="notice">Planning view for ${fmt(t)}. You can see the focus, what is due and set the next three actions. Ticking opens on the day.</div>`;
-  h += `<div class="card hero"><div class="ring" style="--p:${pct}"><span>${pct}%</span></div><div class="txt"><b>${fmt(t, { weekday: 'long', day: 'numeric', month: 'long' })}</b><span class="d">${esc(pi.label)}</span><span class="d">${esc(P.focus[dow(t)])}</span><div class="chips"><span class="chip">🔥 ${st.streak}-day streak</span><span class="chip">⭐ ${dayXP(t)} XP ${isT ? 'today' : 'that day'}</span><span class="chip">${full ? '✅ Core done' : mins + ' of 60 min'}</span></div></div></div>`;
+  h += `<div class="card hero"><div class="ring" style="--p:${pct}"><span>${pct}%</span></div><div class="txt"><b>${fmt(t, { weekday: 'long', day: 'numeric', month: 'long' })}</b><span class="d">${esc(pi.label)}</span><span class="d">${esc(P.focus[dow(t)])}</span><div class="chips"><span class="chip">🔥 ${st.streak}-day streak</span><span class="chip">⭐ ${dayXP(t)} XP ${isT ? 'today' : 'that day'}</span><span class="chip">${dm} of ${DAY_TOTAL} min</span><span class="chip">${full ? '✅ Core done' : 'Core ' + mins + ' of 60'}</span></div></div></div>`;
   h += `<p class="d" style="margin:-2px 0 10px">“Today” is the date on your device (${esc((Intl.DateTimeFormat().resolvedOptions().timeZone) || 'local time')}). It changes at midnight. Your plan’s Day 1 is set on the <button class="term" data-act="tab" data-k="roadmap">Roadmap</button> page.</p>`;
 
-  if (isT) h += batchCard(t);
   const y = prevWorking(t), yd = S.days[y];
   if (isT && yd && !S.lite.days[y] && !S.carried[y] && !coreDone(y, pb) && (Object.values(yd.c).some(Boolean) || Object.values(yd.n).some(Boolean))) {
     const miss = P.core.filter(c => !yd.c[ck(pb, c[0])]);
@@ -560,8 +574,11 @@ function vToday() {
     h += due.length ? due.map(p => `<div class="card due"><div class="row"><div class="grow"><b>${esc(p.name)}</b> ${pbTag(p.pb)}<span class="d">${esc(p.biz)} · ${p.stage} · touch ${p.touches} of ${PB[p.pb].max} · due ${fmt(p.next)}</span>${contactLine(p)}</div>${fut ? '' : `<button class="b p" data-act="touch" data-id="${p.id}">Log touch</button><button class="b" data-act="replied" data-id="${p.id}">They replied</button>`}</div></div>`).join('') : `<div class="card d">Nothing due${fut ? ' on ' + fmt(t) : ''}. Add prospects on the Pipeline tab.</div>`;
   }
 
-  h += `<h2>Core 60 minutes <small>${esc(P.name)}</small></h2>` + bar(mins, 60, full) + `<p class="d" style="margin:-2px 0 8px">Tap “More detail” on any item for the full how-to from the playbook.</p>` + P.core.map(c => row(c, false)).join('');
-  h += `<h2>Extra on a 120-minute day</h2>` + P.extra.map(c => row(c, true)).join('');
+  if (!past || true) h += prepHTML(t, dis);
+  h += `<h2>${BLK.core[0]} <small>${BLK.core[1]} min · ${esc(P.name)}</small></h2>` + bar(mins, 60, full) + `<p class="d" style="margin:-2px 0 8px">Tap “More detail” on any item for the full how-to from the playbook.</p>` + P.core.map(c => row(c, false)).join('');
+  h += `<h2>${BLK.stretch[0]} <small>up to ${BLK.stretch[1]} min · for a 120-minute day</small></h2>` + bar(Math.min(60, stretchMins(t, pb)), 60, stretchMins(t, pb) >= 60) + P.extra.map(c => row(c, true)).join('');
+  h += liBlockHTML(t, dis, false);
+  h += wrapHTML(t, dis);
 
   h += `<h2>${isT ? 'Today’s' : esc(relDay(t)) + '’s'} scorecard</h2><div class="grid">` + P.counters.map(k => `<div class="card ctr"><div class="d">${CT[k]}</div><div class="n">${d.n[k] || 0}</div><div class="btns"><button data-act="ctr" data-k="${k}" data-v="-1" aria-label="Minus ${CT[k]}" ${dis}>−</button><button data-act="ctr" data-k="${k}" data-v="1" aria-label="Plus ${CT[k]}" ${dis}>+</button></div></div>`).join('') + `</div>`;
 
@@ -646,7 +663,7 @@ function weekTargets(pb) {
 function vProgress() {
   const st = stats(), pb = S.settings.pb, t = today(), P = PB[pb];
   let h = `<div class="two"><div class="card"><span class="d">Level ${st.lv}</span><div class="big">${st.L.name}</div>${bar(st.xp - st.L.cur, st.L.next - st.L.cur)}<span class="d">${st.xp} XP · ${st.L.next - st.xp} to level ${st.lv + 1}</span></div>
- <div class="card"><span class="d">Streak (weekdays, core 60 done)</span><div class="big">🔥 ${st.streak}</div><span class="d">Best: ${st.best} days · Core days: ${st.coreDays}</span></div></div>`;
+ <div class="card"><span class="d">Streak (weekdays, Core Outreach done)</span><div class="big">🔥 ${st.streak}</div><span class="d">Best: ${st.best} days · Core days: ${st.coreDays}</span></div></div>`;
   const start = addD(mondayOf(t), -21); let cells = '';
   for (let i = 0; i < 28; i++) {
     const dt = addD(start, i), m = Math.max(...PBS.map(p => coreMins(dt, p))), lv = m >= 60 ? 4 : m >= 40 ? 3 : m >= 20 ? 2 : m > 0 ? 1 : 0;
@@ -718,6 +735,7 @@ const ICON = {
   dash: '<path d="M3 3h7v9H3zM14 3h7v5h-7zM14 12h7v9h-7zM3 16h7v5H3z"/>',
   today: '<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 12l3 3 5-6"/>',
   pipe: '<path d="M3 4h18l-7 9v6l-4 2v-8z"/>',
+  challenge: '<path d="M4 4h16v16H4z"/><path d="M8 16V10M12 16V8M16 16v-4"/>',
   batch: '<rect x="4" y="3" width="16" height="4" rx="1.5"/><rect x="4" y="10" width="16" height="4" rx="1.5"/><rect x="4" y="17" width="16" height="4" rx="1.5"/>',
   partners: '<circle cx="9" cy="8" r="3.5"/><path d="M2 20c0-3.5 3-6 7-6s7 2.5 7 6"/><path d="M17 4.5a3.5 3.5 0 010 7M19 14.5c2 .8 3 2.5 3 5.5"/>',
   content: '<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/>',
@@ -730,9 +748,9 @@ const ICON = {
   menu: '<path d="M3 6h18M3 12h18M3 18h18"/>'
 };
 const ic = n => `<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[n]}</svg>`;
-const NAVL = [['Lite', [['dash', 'Dashboard'], ['today', 'Today'], ['batch', 'Batch'], ['pipe', 'Pipeline'], ['partners', 'Network']]], ['Create', [['find', 'Find prospects'], ['content', 'Content'], ['scripts', 'Scripts']]]];
-const NAV = [['Run', [['dash', 'Dashboard'], ['today', 'Today'], ['batch', 'Batch'], ['pipe', 'Pipeline'], ['find', 'Find prospects'], ['partners', 'Network']]], ['Create', [['content', 'Content'], ['scripts', 'Scripts']]], ['Learn', [['roadmap', 'Roadmap'], ['lib', 'Playbooks'], ['progress', 'Progress'], ['review', 'Review']]]];
-const TITLES = { dash: 'Dashboard', today: 'Today', batch: 'Batch', pipe: 'Pipeline', partners: 'Network', find: 'Find prospects', content: 'Content', scripts: 'Scripts', roadmap: 'Roadmap', lib: 'Playbooks', progress: 'Progress', review: 'Review' };
+const NAVL = [['Lite', [['dash', 'Dashboard'], ['today', 'Today'], ['batch', 'Batch'], ['pipe', 'Pipeline'], ['partners', 'Network']]], ['Create', [['find', 'Find prospects'], ['content', 'Content'], ['challenge', 'LinkedIn Challenge'], ['scripts', 'Scripts']]]];
+const NAV = [['Run', [['dash', 'Dashboard'], ['today', 'Today'], ['batch', 'Batch'], ['pipe', 'Pipeline'], ['find', 'Find prospects'], ['partners', 'Network']]], ['Create', [['content', 'Content'], ['challenge', 'LinkedIn Challenge'], ['scripts', 'Scripts']]], ['Learn', [['roadmap', 'Roadmap'], ['lib', 'Playbooks'], ['progress', 'Progress'], ['review', 'Review']]]];
+const TITLES = { challenge: 'LinkedIn Challenge', dash: 'Dashboard', today: 'Today', batch: 'Batch', pipe: 'Pipeline', partners: 'Network', find: 'Find prospects', content: 'Content', scripts: 'Scripts', roadmap: 'Roadmap', lib: 'Playbooks', progress: 'Progress', review: 'Review' };
 
 function renderHeader() {
   const st = stats(), pb = S.settings.pb;
@@ -818,14 +836,17 @@ function briefing() {
   if (due.length) steps.push({ n: `${due.length} follow-up${due.length > 1 ? 's' : ''} due`, x: due.slice(0, 4).map(p => p.name).join(', ') + (due.length > 4 ? '…' : ''), go: 'today', m: 10 });
   const tasks = todaysTasks().filter(x => !x.done);
   if (tasks.length) steps.push({ n: `${tasks.length} open task${tasks.length > 1 ? 's' : ''}`, x: tasks.slice(0, 3).map(x => x.text).join('; ') + (tasks.length > 3 ? '…' : ''), go: 'today', m: 0 });
+  PREP.filter(c => !xOn(t, c[0])).forEach(c => steps.push({ n: BLK.prep[0] + ': ' + c[1], x: c[0] === 'load' ? loadDesc() : c[3], go: 'today', m: c[2], core: true }));
   P.core.filter(c => !d.c[ck(pb, c[0])]).forEach(c => steps.push({ n: c[1], x: c[3], go: 'today', m: c[2], core: true }));
+  if (!isWeekend(t) && !xOn(t, 'li')) { const li = liToday(t); if (li) steps.push({ n: BLK.li[0] + ': ' + (li.kind === 'day' ? 'Day ' + li.n + ', ' + LICH.days[li.n - 1].t : li.t), x: '20 minute task plus a 10 minute booster.', go: 'today', m: 30, core: true }); }
+  WRAP.filter(c => !xOn(t, c[0])).forEach(c => steps.push({ n: BLK.wrap[0] + ': ' + c[1], x: c[3], go: 'today', m: c[2], core: true }));
   const posts = weekIdeas(pb).filter(i => i.status !== 'Published');
   if (posts.length && !isWeekend(t)) steps.push({ n: 'Content this week', x: posts.slice(0, 2).map(i => i.title).join('; '), go: 'content', m: 0 });
   const mins = steps.filter(s => s.core).reduce((a, s) => a + s.m, 0);
-  return { steps, mins, focus: P.focus[dow(t)], done: P.core.every(c => d.c[ck(pb, c[0])]) };
+  return { steps, mins, focus: P.focus[dow(t)], done: P.core.every(c => d.c[ck(pb, c[0])]) && PREP.every(c => xOn(t, c[0])) && WRAP.every(c => xOn(t, c[0])) };
 }
 function briefHTML(b, short) {
-  if (!b.steps.length) return '<p class="sub">Nothing outstanding. Core 60 is done and there are no follow-ups or tasks open. Use spare time on content or partners.</p>';
+  if (!b.steps.length) return '<p class="sub">Nothing outstanding. Every block is done and there are no follow-ups or tasks open. Use spare time on content or partners.</p>';
   return `<ol class="steps">${b.steps.slice(0, short ? 5 : 20).map(s => `<li><div><b>${esc(s.n)}</b>${s.m ? `<span class="mins">${s.m} min</span>` : ''}<span class="d">${esc(short ? s.x.slice(0, 110) + (s.x.length > 110 ? '…' : '') : s.x)}</span></div><button class="b" data-act="tab" data-k="${s.go}">Open</button></li>`).join('')}</ol>`;
 }
 function answer(q) {
@@ -900,6 +921,7 @@ function vDash() {
   h += planNotices();
   h += `<div class="card askbox"><label class="l" for="ask_q">Ask your playbooks and Prospect CRM</label><div class="row"><input id="ask_q" class="grow" value="${esc(ui.ask)}" placeholder="What do I need to do today?" autocomplete="off"><button class="b p" data-act="ask">Ask</button></div><div class="chips">${['What do I need to do today?', 'Who do I follow up?', 'How am I tracking this week?', 'What should I post?', 'What is a Prospect CRM?'].map(x => `<button class="chip" data-act="askchip" data-q="${esc(x)}">${esc(x)}</button>`).join('')}</div></div>`;
   if (ui.ask) h += answer(ui.ask);
+  h += dayPlanHTML(t);
   h += batchCard(t);
   h += bothHTML(t);
   h += `<h2>This week <small>by playbook</small></h2><div class="tiles">` +
@@ -940,6 +962,7 @@ function vLiteDash() {
   let h = `<div class="litebar"><span>✈ <b>Lite mode</b> · ${paused > 0 ? 'plan paused ' + paused + ' day' + (paused === 1 ? '' : 's') : 'plan paused'}</span><button class="b" data-act="mode" data-k="full">Back to full mode</button></div>`;
   h += `<div class="dhead"><div><h1>${greet}</h1><p class="sub" style="margin:0">${fmt(rt, { weekday: 'long', day: 'numeric', month: 'long' })} · Lite dashboard</p></div></div>`;
   h += batchCard(rt);
+  h += liMini(rt);
   h += `<h2>Lite today across both playbooks</h2><div class="cols">` + PBS.map(k => {
     const L = LITE[k], mins = liteMins(rt, k), pct = Math.round(mins / 30 * 100), done = liteCoreDone(rt, k), next = L.core.find(c => !liteTick(rt, k, c));
     return `<div class="card bp"><div class="bph"><img class="pbl" src="img/${k}.png" alt="${esc(PB[k].name)}"><div class="grow"><b>${esc(PB[k].name)}</b><span class="d">${done ? 'Lite 30 done' : mins + ' of 30 minutes'}</span></div><div class="ring sm" style="--p:${pct}"><span>${pct}%</span></div></div>` +
@@ -1149,9 +1172,9 @@ function vRoadmap() {
 /* ---------- main render ---------- */
 function render() {
   const y = window.scrollY;
-  if (lite()) { if (!['dash', 'today', 'batch', 'pipe', 'partners', 'find', 'content', 'scripts', 'lib'].includes(ui.tab)) ui.tab = 'today'; if (!['ideas', 'prompts'].includes(ui.ctab)) ui.ctab = 'ideas'; }
+  if (lite()) { if (!['dash', 'today', 'batch', 'pipe', 'partners', 'find', 'content', 'scripts', 'lib', 'challenge'].includes(ui.tab)) ui.tab = 'today'; if (!['ideas', 'prompts'].includes(ui.ctab)) ui.ctab = 'ideas'; }
   seedPlan(); renderHeader();
-  try { $('#view').innerHTML = ({ dash: vDash, today: vToday, batch: vBatch, pipe: vPipe, partners: vPartners, find: vFind, content: vContent, scripts: vScripts, roadmap: vRoadmap, lib: vLib, progress: vProgress, review: vReview })[ui.tab](); }
+  try { $('#view').innerHTML = ({ dash: vDash, today: vToday, batch: vBatch, pipe: vPipe, partners: vPartners, find: vFind, content: vContent, scripts: vScripts, challenge: vChallenge, roadmap: vRoadmap, lib: vLib, progress: vProgress, review: vReview })[ui.tab](); }
   catch (e) { $('#view').innerHTML = '<div class="card">Something went wrong drawing this page: ' + esc(e.message) + '</div>'; console.error(e); }
   window.scrollTo(0, y);
 }
@@ -1245,6 +1268,7 @@ document.addEventListener('click', e => {
     case 'openpbroad': S.settings.pb = b.dataset.pb; ui.tab = 'roadmap'; save(); render(); window.scrollTo(0, 0); return;
     case 'pb': S.settings.pb = b.dataset.k; ui.libPb = ''; save(); render(); return;
     case 'copy': copy(b.dataset.t, b); return;
+    case 'lcopy': { const D = LICH.days[+b.dataset.n - 1]; if (D) copy(D.p, b); return; }
     case 'export': download(); return;
     case 'search': openPal(''); return;
     case 'palclose': closePal(); return;
@@ -1277,6 +1301,10 @@ document.addEventListener('click', e => {
     case 'termgloss': closeTerm(); ui.tab = 'lib'; ui.libView = 'gloss'; ui.gq = ''; ui.focus = null; ui.menu = false; render(); window.scrollTo(0, 0); return;
   }
   const map = {
+    liskip: () => { S.li.skip[b.dataset.n] = true; },
+    liunskip: () => { delete S.li.skip[b.dataset.n]; },
+    lidone: () => { const n = b.dataset.n, rt = today(); liSet(n, rt, true); day(rt).c[xk('li')] = true; },
+    liundo: () => { const n = b.dataset.n, dt = S.li.done[n]; liSet(n, dt, false); if (dt && !liDayOn(dt) && !S.li.wlog[dt] && S.days[dt]) delete S.days[dt].c[xk('li')]; },
     touch: () => touch(prospect(id)),
     replied: () => { const p = prospect(id); setStage(p, 'Replied'); p.next = ''; bump('reply', 1, undefined, p.pb); },
     ctr: () => bump(b.dataset.k, +b.dataset.v, vdate()),
@@ -1352,6 +1380,8 @@ document.addEventListener('change', e => {
     lt: () => toggleLite(b.dataset.date || vdate(), b.dataset.pb, b.dataset.id, b.checked),
     rskeep: () => { ui.rsKeep = b.checked; return false; },
     rsgoals: () => { ui.rsGoals = b.checked; return false; },
+    xchk: () => { const dt = b.dataset.date || vdate(), k = b.dataset.k; day(dt).c[xk(k)] = b.checked; if (k === 'li') liTick(dt, b.checked, b.dataset.n ? +b.dataset.n : 0, b.dataset.prof, b.dataset.wid); },
+    lprof: () => { if (b.checked) S.li.prof[b.dataset.id] = true; else delete S.li.prof[b.dataset.id]; },
     chk: () => { day(b.dataset.date || vdate()).c[ck(b.dataset.pb || pb, b.dataset.k)] = b.checked; },
     startdate: () => { if (b.value) S.settings.start[b.dataset.pb] = b.value; },
     d90: () => { if (b.checked) S.d90[b.dataset.k] = true; else delete S.d90[b.dataset.k]; },
@@ -1519,6 +1549,7 @@ function vLite() {
     h += `<h2>Content ${fut ? 'for ' + esc(relDay(t)) : 'out today'} <small>${esc(SLOT_LABEL[slot])}</small></h2><p class="d" style="margin:-4px 0 8px">Mon your post · Tue page post · Wed your post · Thu page post · Fri article · weekend your post. Copy, tweak one line, post.</p>`;
     h += idea ? `<div class="card idea"><b>${esc(idea.title)}</b><div class="chips"><span class="pill">${esc(KL[idea.kind] || idea.kind)}</span><span class="pill ok">Ready to post</span></div><pre style="max-height:340px;overflow:auto">${esc(idea.body)}</pre><div class="row" style="margin-top:8px"><button class="b p" data-act="copy" data-t="${esc(idea.body)}">Copy draft</button><button class="b" data-act="pubidea" data-id="${idea.id}">Mark published</button><button class="b x" data-act="nextidea">Another one</button><button class="b x" data-act="ctabgo" data-k="ready">More ready-to-post</button></div></div>` : `<div class="card d">You have used every ready-to-post draft. Open Content > AI prompts to write more.</div>`;
   }
+  if (!fut || true) h += liBlockHTML(t, fut ? 'disabled' : '', true);
   const tasks = tasksFor(t);
   h += `<h2>Tasks <small>${tasks.filter(x => !x.done).length} open</small></h2>` + (tasks.length ? tasks.map(taskRow).join('') : '') + `<div class="row"><input id="t_text" class="grow" placeholder="Add a task…" aria-label="Task text"><input id="t_due" type="date" value="${t >= rt ? t : rt}" style="width:150px" aria-label="Due date"><button class="b p" data-act="addtask">Add</button></div>`;
   h += `<details class="card" style="margin-top:14px"><summary>Quick add a prospect</summary><div class="form" style="margin-top:8px"><div><label class="l" for="f_name">Name</label><input id="f_name"></div><div><label class="l" for="f_biz">Business</label><input id="f_biz"></div><div><label class="l" for="f_email">Email</label><input id="f_email" type="email" inputmode="email"></div><div><label class="l" for="f_phone">Phone</label><input id="f_phone" type="tel" inputmode="tel"></div></div><button class="b p" data-act="add">Add prospect</button></details>`;
@@ -1700,9 +1731,162 @@ function bimport() {
     }
   });
   Object.keys(perPb).forEach(k => bump('res', perPb[k], t, k));
+  if (addedOn(t) >= batchN()) day(t).c[xk('load')] = true;
   ui.bres = res; ui.paste = ''; ui.pmap = {};
   toast('Imported ' + (res.sell + res.refer) + ' contacts');
 }
+
+/* ---------- DAY BLOCKS + 90-DAY LINKEDIN CHALLENGE ---------- */
+const LICH = window.LICH || { phases: [], days: [], profile: [], wild: [], boost: {}, extras: [] };
+const BLK = { prep: ['Load & Qualify', 30, 'Today’s 15 loaded, checked and qualified'], core: ['Core Outreach', 60, 'The daily outreach work for each playbook'], stretch: ['Stretch', 60, 'Extra work for a 120-minute day'], li: ['LinkedIn Challenge', 30, 'One challenge task and one booster'], wrap: ['Wrap-up', 15, 'Tick, update and plan'] };
+const LI_MIN = 20, LIB_MIN = 10, DAY_TOTAL = 135, LI_START = '2026-11-02';
+const PREP = [
+  ['load', 'Load today’s 15', 15, ''],
+  ['qual', 'Research and qualify the 15', 15, 'Open each person’s LinkedIn profile or website. Confirm the person, role and business are real and current. Record one real signal each. Mark dead or do-not-contact people in the Sheet and here. Set Email type to “published” only where the address is published for their role.']
+];
+const WRAP = [
+  ['upd', 'Update prospects and stages', 5, 'Open Pipeline. For everyone you touched today, log the touch, move the stage and set the next action date.'],
+  ['sheet', 'Close the loop in your Sheet', 5, 'Set Added = Yes for today’s 15, add the date, and mark any Dead or Do not contact rows.'],
+  ['plan', 'Tick the day and set tomorrow', 5, 'Check every box you finished today is ticked and the counters are right. Write tomorrow’s three actions at the bottom of Today.']
+];
+const SHARED_XP = { prep: 4, wrap: 3, li: 12, lib: 5, ex: 3 }, PERFECT_BONUS = 25;
+const xk = id => 'x:' + id;
+const xOn = (date, id) => { const d = S.days[date]; return !!(d && d.c[xk(id)]); };
+const sumX = (date, list) => list.reduce((a, c) => a + (xOn(date, c[0]) ? c[2] : 0), 0);
+const liMins = date => (xOn(date, 'li') ? LI_MIN : 0) + (xOn(date, 'lib') ? LIB_MIN : 0);
+const stretchMins = (date, pb) => { const d = S.days[date]; return d ? PB[pb].extra.reduce((a, c) => a + (d.c[ck(pb, c[0])] ? c[2] : 0), 0) : 0; };
+const dayMins = (date, pb) => sumX(date, PREP) + coreMins(date, pb) + liMins(date) + sumX(date, WRAP);
+const perfectDay = date => PREP.every(c => xOn(date, c[0])) && PBS.some(pb => coreDone(date, pb)) && xOn(date, 'li') && xOn(date, 'lib') && WRAP.every(c => xOn(date, c[0]));
+function sharedXP(date) {
+  let x = 0; PREP.forEach(c => { if (xOn(date, c[0])) x += SHARED_XP.prep; }); WRAP.forEach(c => { if (xOn(date, c[0])) x += SHARED_XP.wrap; });
+  if (xOn(date, 'li')) x += SHARED_XP.li; if (xOn(date, 'lib')) x += SHARED_XP.lib; ['ex1', 'ex2'].forEach(k => { if (xOn(date, k)) x += SHARED_XP.ex; });
+  if (perfectDay(date)) x += PERFECT_BONUS; return x;
+}
+const wkIdx = d => Math.max(0, Math.floor(daysBetween(LI_START, d) / 7));
+/* challenge progress */
+const liTotal = () => LICH.days.length;
+const liDoneCount = () => Object.keys(S.li.done).length;
+function liNext() { for (let n = 1; n <= liTotal(); n++) if (!S.li.done[n] && !S.li.skip[n]) return n; return 0; }
+function liDayOn(date) { for (const n in S.li.done) if (S.li.done[n] === date) return +n; return 0; }
+const liProfNext = () => LICH.profile.find(x => !S.li.prof[x.id]) || null;
+function liWildItem(id) {
+  if (id && id.startsWith('p:')) { const p = LICH.profile.find(x => x.id === id.slice(2)); if (p) return { kind: 'profile', id, prof: p.id, t: 'Profile: ' + p.t, spec: p.spec, s: p.s.map((x, i) => [String(i + 1), x]), tip: p.best, f: p.idea }; }
+  const w = LICH.wild.find(x => x.id === id); return w ? { kind: 'wild', id: w.id, t: w.t, s: w.s.map((x, i) => [String(i + 1), x]), tip: w.tip, links: w.links } : null;
+}
+function liWild(date) { const p = liProfNext(); if (p) return liWildItem('p:' + p.id); return LICH.wild.length ? liWildItem(LICH.wild[wkIdx(date) % LICH.wild.length].id) : null; }
+function liToday(date) {
+  const w = dow(date); if (w === 0 || w === 6) return null;
+  const on = liDayOn(date), rt = today();
+  if (on) return { kind: 'day', n: on };
+  if (S.li.wlog[date]) return liWildItem(S.li.wlog[date]);
+  if (date < rt) return null;
+  if (w === 3) return liWild(date);
+  const n = liNext(); return n ? { kind: 'day', n } : liWild(date);
+}
+function liBoost(date) { const a = LICH.boost[dow(date)]; return a ? a[wkIdx(date) % a.length] : null; }
+function liExtras(date) { const L = LICH.extras.length, di = Math.max(0, daysBetween(LI_START, date)); return L ? [LICH.extras[(di * 2) % L], LICH.extras[(di * 2 + 1) % L]] : []; }
+function liSet(n, date, on) {
+  if (on) { S.li.done[n] = date; delete S.li.skip[n]; } else if (S.li.done[n]) delete S.li.done[n];
+}
+function liTick(date, on, n, prof, wid) {
+  if (n) liSet(n, date, on);
+  else if (wid) { if (on) S.li.wlog[date] = wid; else delete S.li.wlog[date]; if (prof) { if (on) S.li.prof[prof] = true; else delete S.li.prof[prof]; } }
+}
+const LI_TO = { content: ['Ready-to-post', 'content', 'ready'], pipe: ['Pipeline', 'pipe', ''], scripts: ['Scripts', 'scripts', 'LinkedIn'], progress: ['Progress', 'progress', ''], find: ['Find people', 'find', 'LinkedIn people'], batch: ['Today’s batch', 'batch', ''], prompts: ['AI prompts', 'prompts', ''] };
+const liBtn = to => { const x = LI_TO[to]; return x ? `<button class="b sm" data-act="lgo" data-to="${x[1]}" data-g="${esc(x[2])}">${esc(x[0])} →</button>` : ''; };
+function liGoalLinks(D) {
+  const m = { 'Thought Leadership': ['content', 'prompts'], Showcasing: ['content', 'prompts'], Connections: ['find', 'batch'], 'Reaching Out': ['scripts', 'pipe'], 'New Business': ['scripts', 'pipe'], Analytics: ['progress'], Cleanup: ['pipe'], Engagement: ['pipe'] };
+  const out = []; D.g.forEach(g => (m[g[0]] || []).forEach(k => { if (!out.includes(k)) out.push(k); })); return out.slice(0, 3).map(liBtn).join('');
+}
+function stepsHTML(steps) {
+  let h = '', open = false;
+  steps.forEach(s => { if (s[0] === '#') { if (open) h += '</ol>'; open = false; h += `<h5>Task: ${esc(s[1])}</h5>`; } else { if (!open) { h += '<ol>'; open = true; } h += `<li>${esc(s[1])}</li>`; } });
+  return h + (open ? '</ol>' : '');
+}
+function liDetailBody(D) {
+  const none = !D.p || /^none needed/i.test(D.p);
+  return D.g.map(g => `<p><b>${esc(g[0])}.</b> ${esc(g[1])}</p>`).join('') + `<h5>Why this works</h5><p>${esc(D.w)}</p><h5>How to do it</h5>${stepsHTML(D.s)}<h5>Quick tip</h5><p class="tip">${esc(D.tip)}</p><h5>Go further</h5><p>${esc(D.f)}</p><h5>AI prompt</h5>` + (none ? `<p class="d">${esc(D.p || 'None needed today.')}</p>` : `<pre class="prmt">${esc(D.p)}</pre><button class="b sm" data-act="lcopy" data-n="${D.n}">Copy prompt</button>`);
+}
+const xRow = (t, c, dis, desc, more) => `<div class="card chkrow ${xOn(t, c[0]) ? 'done' : ''}"><label class="chk"><input type="checkbox" data-act="xchk" data-k="${c[0]}" data-date="${t}" ${xOn(t, c[0]) ? 'checked' : ''} ${dis}><span class="t"><b>${esc(c[1])}</b><span class="mins">${c[2]} min</span><span class="d">${gl(desc !== undefined ? desc : c[3])}</span></span></label>${more || ''}</div>`;
+function loadDesc() {
+  const b = S.batch.cur, N = batchN();
+  if (batchState() !== 'live') return `Set this week’s batch on the Batch page, then paste today’s ${N} from your Sheet and press Import.`;
+  return `In your Sheet, filter ${b.filter || 'Batch is “' + b.name + '” and Added is No'}. Copy the header row and the next ${N} contacts, paste them on the Batch page and press Import. Then set Added = Yes in the Sheet. This ticks itself when all ${N} are in.`;
+}
+function prepHTML(t, dis) {
+  const pb = S.settings.pb, det = detailHTML(pb, pb === 'optimai' ? 'disc' : 'res'), isT = t === today();
+  let h = `<h2>${BLK.prep[0]} <small>${BLK.prep[1]} min · ${esc(BLK.prep[2])}</small></h2>` + bar(sumX(t, PREP), 30, sumX(t, PREP) >= 30);
+  if (isT) h += batchCard(t);
+  h += xRow(t, PREP[0], dis, loadDesc(), `<div class="lnks"><button class="b sm p" data-act="tab" data-k="batch">Open Batch →</button></div>`);
+  h += xRow(t, PREP[1], dis, undefined, det + `<div class="lnks"><button class="b sm" data-act="lgo" data-to="find" data-g="">Search prompts →</button><button class="b sm" data-act="lgo" data-to="pipe" data-g="">Pipeline →</button></div>`);
+  return h;
+}
+function wrapHTML(t, dis) {
+  return `<h2>${BLK.wrap[0]} <small>${BLK.wrap[1]} min · ${esc(BLK.wrap[2])}</small></h2>` + bar(sumX(t, WRAP), 15, sumX(t, WRAP) >= 15) + WRAP.map((c, i) => xRow(t, c, dis, undefined, i === 0 ? `<div class="lnks"><button class="b sm" data-act="lgo" data-to="pipe" data-g="">Open Pipeline →</button></div>` : i === 1 ? `<div class="lnks"><button class="b sm" data-act="lgo" data-to="batch" data-g="">Batch page →</button></div>` : '')).join('');
+}
+function liMainRow(t, li, dis, lite) {
+  const on = xOn(t, 'li');
+  if (li.kind === 'day') {
+    const D = LICH.days[li.n - 1];
+    return `<div class="card chkrow ${on ? 'done' : ''}"><label class="chk"><input type="checkbox" data-act="xchk" data-k="li" data-n="${D.n}" data-date="${t}" ${on ? 'checked' : ''} ${dis}><span class="t"><b>Day ${D.n} of ${liTotal()} · ${esc(D.t)}</b><span class="mins">${LI_MIN} min</span><span class="d">${esc(D.ph)} · Week ${D.wk} · ${esc(D.g.map(g => g[0]).join(', '))}. ${esc(D.g[0] ? D.g[0][1] : '')}</span></span></label><details class="more"><summary>More detail</summary><div class="mbody">${liDetailBody(D)}</div></details><div class="lnks">${liGoalLinks(D)}${on ? '' : `<button class="b sm x" data-act="liskip" data-n="${D.n}">Skip this day</button>`}<button class="b sm" data-act="tab" data-k="challenge">All ${liTotal()} days</button></div></div>`;
+  }
+  const D = { n: 0, g: [], w: li.kind === 'profile' ? 'A strong profile makes every post, comment and message work harder.' : 'A flexible midweek slot that keeps your content moving and your network relevant.', s: li.s, tip: li.tip || '', f: li.f || '', p: 'None needed today.' };
+  const body = `<p class="d">${esc(li.spec || '')}</p><h5>How to do it</h5>${stepsHTML(li.s)}<h5>Quick tip</h5><p class="tip">${esc(li.tip || '')}</p>${li.f ? `<h5>Idea</h5><p>${esc(li.f)}</p>` : ''}`;
+  const lks = (li.links || []).map(liBtn).join('') || (li.kind === 'profile' ? '' : '');
+  return `<div class="card chkrow ${on ? 'done' : ''}"><label class="chk"><input type="checkbox" data-act="xchk" data-k="li" data-wid="${esc(li.id)}" data-prof="${esc(li.prof || '')}" data-date="${t}" ${on ? 'checked' : ''} ${dis}><span class="t"><b>Wednesday wildcard · ${esc(li.t)}</b><span class="mins">${LI_MIN} min</span><span class="d">${li.kind === 'profile' ? 'Work through your profile checklist, one section at a time.' : 'No challenge day on Wednesdays. Use the slot to repurpose, schedule or tidy.'}</span></span></label><details class="more"><summary>More detail</summary><div class="mbody">${body}</div></details><div class="lnks">${lks}<button class="b sm" data-act="tab" data-k="challenge">Challenge page</button></div></div>`;
+}
+function liBoostRows(t, dis, lite) {
+  const bo = liBoost(t), ex = liExtras(t); let h = '';
+  if (bo) h += `<div class="card chkrow ${xOn(t, 'lib') ? 'done' : ''}"><label class="chk"><input type="checkbox" data-act="xchk" data-k="lib" data-date="${t}" ${xOn(t, 'lib') ? 'checked' : ''} ${dis}><span class="t"><b>Booster · ${esc(bo.t)}</b><span class="mins">${LIB_MIN} min</span><span class="d">${esc(bo.d)}</span></span></label><div class="lnks">${liBtn(bo.to)}</div></div>`;
+  if (!lite && ex.length) h += `<h4>Optional extras <small class="d" style="display:inline">+10 min each, not counted in the 30</small></h4>` + ex.map((e, i) => `<div class="card chkrow ${xOn(t, 'ex' + (i + 1)) ? 'done' : ''}"><label class="chk"><input type="checkbox" data-act="xchk" data-k="ex${i + 1}" data-date="${t}" ${xOn(t, 'ex' + (i + 1)) ? 'checked' : ''} ${dis}><span class="t"><b>${esc(e.t)}</b><span class="mins">optional</span><span class="d">${esc(e.d)}</span></span></label><div class="lnks">${liBtn(e.to)}</div></div>`).join('');
+  return h;
+}
+function liBlockHTML(t, dis, lite) {
+  const w = dow(t); if (w === 0 || w === 6) return '';
+  const li = liToday(t);
+  let h = `<h2>${BLK.li[0]} <small>${BLK.li[1]} min${lite ? ' · optional in Lite' : ''}</small></h2>` + bar(liMins(t), 30, liMins(t) >= 30);
+  h += li ? liMainRow(t, li, dis, lite) : `<div class="card d">${liNext() ? 'No challenge task was ticked on this day.' : 'Challenge complete. Start a new cycle from the Challenge page.'}</div>`;
+  return h + liBoostRows(t, dis, lite);
+}
+function dayPlanHTML(t) {
+  const row = (label, a, b, chip) => `<button class="bkrow" data-act="tab" data-k="today"><span class="bkn">${label}${chip || ''}</span><span class="bkb"><i style="width:${Math.min(100, Math.round(a / b * 100))}%"></i></span><span class="bkm">${a}/${b}</span></button>`;
+  const per = (fn, tot) => PBS.map(pb => row('', fn(pb), tot, pbChip(pb))).join('');
+  const best = Math.max(...PBS.map(pb => dayMins(t, pb))), lt = lite();
+  return `<div class="card dayplan"><div class="row"><div class="grow"><b>Your day in blocks</b><span class="d">${DAY_TOTAL} minutes, or ${DAY_TOTAL + 60} with Stretch on a 120-minute day</span></div><span class="chip">${best} of ${DAY_TOTAL} min</span></div>
+ <div class="bkh">${BLK.prep[0]} <span class="d">${BLK.prep[1]} min · Today’s ${batchN()}</span></div>${row('', sumX(t, PREP), 30)}
+ <div class="bkh">${BLK.core[0]} <span class="d">${BLK.core[1]} min</span></div>${per(pb => coreMins(t, pb), 60)}
+ <div class="bkh">${BLK.stretch[0]} <span class="d">up to ${BLK.stretch[1]} min · 120-minute day</span></div>${per(pb => Math.min(60, stretchMins(t, pb)), 60)}
+ <div class="bkh">${BLK.li[0]} <span class="d">${BLK.li[1]} min · ${liNext() ? 'Day ' + liNext() + ' of ' + liTotal() : 'complete'}</span></div>${row('', liMins(t), 30)}
+ <div class="bkh">${BLK.wrap[0]} <span class="d">${BLK.wrap[1]} min</span></div>${row('', sumX(t, WRAP), 15)}</div>`;
+}
+function liMini(t) {
+  const n = liNext(), D = n ? LICH.days[n - 1] : null;
+  return `<div class="card batchc"><div class="row"><div class="grow"><b>LinkedIn Challenge · ${n ? 'Day ' + n + ' of ' + liTotal() : 'complete'}</b><span class="d">${D ? esc(D.t) : 'All days done'} · optional in Lite · ${liDoneCount()} done</span></div><button class="b p" data-act="tab" data-k="${'today'}">Open today</button></div></div>`;
+}
+function vChallenge() {
+  const n = liNext(), total = liTotal(), dn = liDoneCount(), pct = Math.round(dn / total * 100), cur = n ? LICH.days[n - 1] : null, t = today();
+  let h = `<p class="sub" style="margin-top:12px">A 90-day LinkedIn plan: one clear task on Monday, Tuesday, Thursday and Friday across 23 weeks, plus a Wednesday wildcard and a daily booster. Miss a day and you pick up with the next one, nothing piles up.</p>`;
+  h += `<div class="card hero"><div class="ring" style="--p:${pct}"><span>${pct}%</span></div><div class="txt"><b>${dn} of ${total} days done</b><span class="d">${cur ? `Next up: Day ${cur.n}, ${esc(cur.t)} (${esc(cur.ph)}, week ${cur.wk})` : 'You have finished the challenge.'}</span><div class="chips"><span class="chip">${LICH.days.filter(d => S.li.skip[d.n]).length} skipped</span><span class="chip">${LICH.profile.filter(p => S.li.prof[p.id]).length} of ${LICH.profile.length} profile steps</span></div></div></div>`;
+  if (cur) h += `<h2>Next up</h2><div class="card"><b>Day ${cur.n} · ${esc(cur.t)}</b><span class="d">${esc(cur.ph)} · Week ${cur.wk} · ${esc(cur.wd)}</span><div class="mbody">${liDetailBody(cur)}</div><div class="row" style="margin-top:8px"><button class="b p" data-act="lidone" data-n="${cur.n}">Mark done today</button><button class="b x" data-act="liskip" data-n="${cur.n}">Skip this day</button></div></div>`;
+  h += `<h2>Perfect your profile first <small>${LICH.profile.filter(p => S.li.prof[p.id]).length} of ${LICH.profile.length}</small></h2><p class="d" style="margin:0 0 8px">About 90 minutes in total. Your Wednesday wildcard works through these one a week, or tick them off as you go.</p>`;
+  h += LICH.profile.map(p => `<div class="card chkrow ${S.li.prof[p.id] ? 'done' : ''}"><label class="chk"><input type="checkbox" data-act="lprof" data-id="${p.id}" ${S.li.prof[p.id] ? 'checked' : ''}><span class="t"><b>${esc(p.t)}</b><span class="d">${esc(p.spec)}</span></span></label><details class="more"><summary>More detail</summary><div class="mbody"><ol>${p.s.map(x => `<li>${esc(x)}</li>`).join('')}</ol><h5>Best practice</h5><p>${esc(p.best)}</p><h5>Idea</h5><p>${esc(p.idea)}</p></div></details></div>`).join('');
+  h += `<h2>All ${total} days</h2>`;
+  LICH.phases.forEach(ph => {
+    const ds = LICH.days.filter(d => d.n >= ph.from && d.n <= ph.to), done = ds.filter(d => S.li.done[d.n]).length, open = cur && cur.n >= ph.from && cur.n <= ph.to;
+    h += `<details class="card" ${open ? 'open' : ''}><summary>${esc(ph.name)} · ${esc(ph.weeks)} · ${done} of ${ds.length} done</summary><p class="d" style="margin:6px 0">${esc(ph.text)}</p>` + ds.map(d => {
+      const dn2 = S.li.done[d.n], sk = S.li.skip[d.n], st = dn2 ? '✔' : sk ? '↷' : (cur && cur.n === d.n ? '▶' : '○');
+      return `<details class="more"><summary>${st} Day ${d.n} · Wk ${d.wk} ${esc(d.wd)} · ${esc(d.t)}${dn2 ? ' <span class="d" style="display:inline">(' + fmt(dn2) + ')</span>' : ''}</summary><div class="mbody">${liDetailBody(d)}<div class="row" style="margin-top:8px">${dn2 ? `<button class="b" data-act="liundo" data-n="${d.n}">Undo done</button>` : `<button class="b p" data-act="lidone" data-n="${d.n}">Mark done today</button>`}${sk ? `<button class="b" data-act="liunskip" data-n="${d.n}">Unskip</button>` : dn2 ? '' : `<button class="b x" data-act="liskip" data-n="${d.n}">Skip</button>`}</div></div></details>`;
+    }).join('') + `</details>`;
+  });
+  h += `<h2>Boosters and wildcards <small>the dynamic part</small></h2><p class="d" style="margin:0 0 8px">Every weekday adds a 10-minute booster to the challenge task, and two optional extras. They rotate weekly so the work stays fresh.</p>`;
+  const WD = { 1: 'Monday', 2: 'Tuesday', 3: 'Wednesday', 4: 'Thursday', 5: 'Friday' };
+  h += `<div class="cols">` + [1, 2, 3, 4, 5].map(k => `<div class="card"><b>${WD[k]} boosters</b><ul class="plain" style="margin:6px 0 0">${(LICH.boost[k] || []).map(b => `<li><b>${esc(b.t)}.</b> <span class="d" style="display:inline">${esc(b.d)}</span></li>`).join('')}</ul></div>`).join('') + `<div class="card"><b>Optional extras</b><ul class="plain" style="margin:6px 0 0">${LICH.extras.map(b => `<li><b>${esc(b.t)}.</b> <span class="d" style="display:inline">${esc(b.d)}</span></li>`).join('')}</ul></div><div class="card"><b>Wednesday wildcards (after the profile)</b><ul class="plain" style="margin:6px 0 0">${LICH.wild.map(b => `<li><b>${esc(b.t)}.</b></li>`).join('')}</ul></div></div>`;
+  return h;
+}
+const xDays = id => Object.keys(S.days).filter(d => xOn(d, id)).length;
+const batchN0 = () => S.settings.dailyN || 15;
+function batchDay(n) { const m = {}; S.prospects.concat(S.partners).forEach(p => { if (p.bid && p.created) m[p.created] = (m[p.created] || 0) + 1; }); return Object.values(m).some(v => v >= n) ? 1 : 0; }
+function batchWeekMax() { const m = {}; S.prospects.concat(S.partners).forEach(p => { if (p.bid) m[p.bid] = (m[p.bid] || 0) + 1; }); return Math.max(0, ...Object.values(m)); }
 
 /* ---------- start ---------- */
 evalBadges(true); render(); setStatus('Connecting…'); pull(true);

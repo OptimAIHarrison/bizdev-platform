@@ -427,3 +427,16 @@ a.b:hover{border-color:var(--a1)}
 .batchc code{white-space:normal;word-break:break-word;font-size:12px}
 #bpaste{width:100%;font-family:ui-monospace,Menlo,monospace;font-size:12px}
 #bpv .tw{margin-top:8px;overflow-x:auto}
+/* day blocks + challenge */
+.mins{margin-left:8px}
+.dayplan .bkh{margin:12px 0 4px;font-weight:600;font-size:.92rem}
+.bkrow{display:flex;align-items:center;gap:10px;width:100%;background:none;border:0;padding:4px 0;cursor:pointer;color:inherit;text-align:left;font:inherit}
+.bkn{min-width:78px;font-size:.85rem}
+.bkb{flex:1;height:8px;border-radius:99px;background:var(--line,#e5e7eb);overflow:hidden}
+.bkb i{display:block;height:100%;background:var(--acc,#7c3aed);border-radius:99px}
+.bkm{font-size:.8rem;min-width:44px;text-align:right;opacity:.75}
+.mbody h5{margin:10px 0 4px;font-size:.9rem}
+.mbody pre.prmt{white-space:pre-wrap;font:inherit;font-size:.85rem;background:var(--soft,#f5f3ff);padding:10px;border-radius:8px;margin:4px 0 8px}
+.mbody ol{margin:4px 0 4px 18px;padding:0}
+.chkrow .mbody{margin-top:6px}
+.bkn:empty{display:none}
