@@ -5,9 +5,10 @@
   const blocksDay = [
     h('The five blocks'),
     p('Your day is five blocks in a fixed order. A standard day is 135 minutes. On a 120-minute day add the Stretch block for up to 195.'),
+    p('Two streams run side by side. Stream 1 works people already in your Sheet (Today’s 15, in Load & Qualify). Stream 2 is prospecting: finding new people outside your list, which is the first item in Stretch.'),
     p('1. Load & Qualify, 30 minutes. Load today’s 15 contacts from your Sheet (15 minutes), then research and qualify them (15 minutes).'),
     p('2. Core Outreach, 60 minutes. Outreach, replies and follow-ups, conversations, stakeholders and the Prospect CRM. The research task now lives in block 1.'),
-    p('3. Stretch, up to 60 minutes. Only on a 120-minute day. Content, deeper stakeholder work and sales work.'),
+    p('3. Stretch, up to 60 minutes. Only on a 120-minute day. Prospecting first, then content, deeper stakeholder work and sales work.'),
     p('4. LinkedIn Challenge, 30 minutes. One 20-minute challenge task plus a 10-minute booster. Optional extras sit beside it and do not count towards the 30.'),
     p('5. Wrap-up, 15 minutes. Update prospects and stages, close the loop in your Sheet, tick the day and set tomorrow’s three actions.'),
     h('Why this order'),
@@ -47,6 +48,7 @@
       a.push({ id: String(n), n, title, blocks, text: title + ' ' + blocks.map(b => b.x).join(' ') });
     });
   });
+  G.detail['optimai:pros'] = { what: 'Stream 2. Find new people who are not in your Sheet. This is separate from Today’s 15, which works the people you already have.', steps: ['Run today’s source from the focus line at the top of Today: LinkedIn saved search, Seek job ads, Google Maps for trades.', 'Shortlist 5 people who fit: right size of business, right role, something recent you can see.', 'Write down one real signal for each: something you actually saw, not a guess.', 'Add them in Pipeline. They count towards Researched automatically.'], done: '5 new people are in Pipeline with a source and a signal.', tips: ['Keep your Sheet and this stream apart. New people you find yourself go straight to Pipeline, not the Sheet.'] };
   /* the research task now sits in Load & Qualify and covers the 15 */
   const fix = {
     'optimai:disc': 'Qualify today’s 15. Confirm each person, role and business is real and current, and write down one real signal for each. A signal is something you actually saw, not a guess about their problems.',

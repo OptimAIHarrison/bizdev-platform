@@ -42,9 +42,10 @@ const PB = {
       ['part', 'Stakeholders and referrals', 5, 'One message, comment or reply to a stakeholder: a client, referral partner, introducer or partner prospect.'],
       ['trk', 'Prospect CRM', 5, 'Update every row touched (source, signal, channel, status, reply type, next action). Write tomorrow’s three actions.']],
     extra: [
-      ['cont', 'Content', 25, 'Draft or schedule the post, newsletter issue or article due this week. Label hypotheticals.'],
-      ['part2', 'Stakeholders and referrals (deeper)', 15, 'Send a partnership message, book a coffee, thank someone who referred you, or check in with a client.'],
-      ['sales', 'Sales work', 20, 'Deliver a Workflow Audit, write a proposal, or check feasibility. When calls appear, take time from content first.']],
+      ['pros', 'Prospecting: find new people outside your list', 20, 'Stream 2. Run today’s source from the focus line (LinkedIn saved search, Seek job ads, Google Maps for trades). Find 5 new people who are not in your Sheet, record one real signal each and add them in Pipeline.'],
+      ['cont', 'Content', 20, 'Draft or schedule the post, newsletter issue or article due this week. Label hypotheticals.'],
+      ['part2', 'Stakeholders and referrals (deeper)', 10, 'Send a partnership message, book a coffee, thank someone who referred you, or check in with a client.'],
+      ['sales', 'Sales work', 10, 'Deliver a Workflow Audit, write a proposal, or check feasibility. When calls appear, take time from content first.']],
     focus: {
       1: 'Source: LinkedIn saved search, shortlist 20 for the week. Plus: set the week’s targets, check Seek job-ad signals.',
       2: 'Source: Google Maps and phone for trades (from week 3). Plus: email batch, founder post.',
@@ -82,7 +83,7 @@ const PB = {
       ['rel', 'Stakeholders and referrals', 10, 'Comment on 3 posts from founders, agency owners or program managers on your list (a specific insight, not praise), or send one message to a stakeholder: a client, partner, referrer or introducer.'],
       ['crm', 'Prospect CRM', 10, 'Update every record touched (source link, score, consent basis, channel, status, next action and due date). Write tomorrow’s three priorities.']],
     extra: [
-      ['xr', 'Research and qualify (+15)', 15, 'Source from the funding scan, job posts, HubSpot directory or agency sites.'],
+      ['xr', 'Prospecting: find new people outside your list (+15)', 15, 'Stream 2. Find new people who are not in your Sheet. Source from the funding scan, job posts, HubSpot directory or agency sites.'],
       ['xo', 'Outreach (+10)', 10, 'A fuller batch of personalised sends, still only to prospects that clear the score and consent checks.'],
       ['xf', 'Follow-ups and active deals (+5)', 5, 'Proposals due, quotes, call prep and discovery calls. When calls appear, take time from content first.'],
       ['xc', 'Content', 25, 'Draft or schedule the post, article or newsletter edition due this week. Label hypotheticals.'],
@@ -172,7 +173,7 @@ const LITE_LINKS = {
     after: [['Accepted-note scripts', 'scripts', 'LinkedIn'], ['Pipeline', 'pipe', '']],
     replies: [['Reply scripts', 'scripts', 'Replies'], ['Who is due', 'pipe', '']],
     disc: [['Call scripts', 'scripts', 'Calls'], ['Pipeline', 'pipe', '']],
-    res: [BT, ['Search prompts', 'find', ''], ['Add in Pipeline', 'pipe', '']],
+    res: [['Search prompts', 'find', ''], ['Add in Pipeline', 'pipe', '']],
     content: [['Ready-to-post', 'content', 'ready'], ['AI prompts', 'prompts', '']],
     partner: [['Network', 'partners', ''], ['Stakeholder scripts', 'scripts', 'Partners']],
     trk: [['Open Pipeline', 'pipe', '']]
@@ -183,7 +184,7 @@ const LITE_LINKS = {
     after: [['Accepted-note scripts', 'scripts', 'LinkedIn'], ['Pipeline', 'pipe', '']],
     replies: [['Reply scripts', 'scripts', 'Replies'], ['Who is due', 'pipe', '']],
     disc: [['Call scripts', 'scripts', 'Calls'], ['Pipeline', 'pipe', '']],
-    res: [BT, ['Search prompts', 'find', ''], ['Add in Pipeline', 'pipe', '']],
+    res: [['Search prompts', 'find', ''], ['Add in Pipeline', 'pipe', '']],
     content: [['Ready-to-post', 'content', 'ready'], ['AI prompts', 'prompts', '']],
     partner: [['Network', 'partners', ''], ['Email scripts', 'scripts', 'Email']],
     trk: [['Open Pipeline', 'pipe', '']]
@@ -198,14 +199,15 @@ const FULL_LINKS = {
     trk: [['Open Pipeline', 'pipe', '']],
     cont: [['Ready-to-post', 'content', 'ready'], ['AI prompts', 'prompts', '']],
     part2: [['Network', 'partners', ''], ['Stakeholder scripts', 'scripts', 'Partners']],
-    sales: [['Call scripts', 'scripts', 'Calls'], ['Pipeline', 'pipe', '']]
+    sales: [['Call scripts', 'scripts', 'Calls'], ['Pipeline', 'pipe', '']],
+    pros: [['Search prompts', 'find', ''], ['Add in Pipeline', 'pipe', '']]
   },
   nudge: {
     out: [['Find people', 'find', 'LinkedIn people'], ['Outreach scripts', 'scripts', 'LinkedIn'], ['Email scripts', 'scripts', 'Email'], BT],
     deals: [['Reply scripts', 'scripts', 'Replies'], ['Who is due', 'pipe', '']],
     rel: [['Network', 'partners', ''], ['Email scripts', 'scripts', 'Email']],
     crm: [['Open Pipeline', 'pipe', '']],
-    xr: [BT, ['Search prompts', 'find', ''], ['Add in Pipeline', 'pipe', '']],
+    xr: [['Search prompts', 'find', ''], ['Add in Pipeline', 'pipe', '']],
     xo: [['Find people', 'find', 'LinkedIn people'], ['Outreach scripts', 'scripts', 'LinkedIn'], BT],
     xf: [['Reply scripts', 'scripts', 'Replies'], ['Pipeline', 'pipe', '']],
     xc: [['Ready-to-post', 'content', 'ready'], ['Newsletter scripts', 'scripts', 'Newsletter'], ['AI prompts', 'prompts', '']],
@@ -291,6 +293,7 @@ function norm(o) {
   s.settings = Object.assign({ pb: 'optimai', launchMon: '2026-11-02', dailyN: 15, liteN: 5, minimal: false, map: {} }, s.settings || {});
   if (!s.settings.map || typeof s.settings.map !== 'object') s.settings.map = {};
   s.batch = Object.assign({ cur: null, hist: [], seen: {} }, s.batch && typeof s.batch === 'object' ? s.batch : {});
+  if (!Array.isArray(s.batch.rot) || !s.batch.rot.length) s.batch.rot = [['Batch 1', 'Business owners', 'optimai', 'Accounting and bookkeeping'], ['Batch 2', 'Agency owners', 'per', 'Recruitment'], ['Batch 3', 'Business owners', 'optimai', 'Trades'], ['Batch 4', 'Senior creative staff', 'nudge', 'Design and creative studios'], ['Batch 5', 'Agency owners', 'per', 'Marketing and PR'], ['Batch 6', 'Business owners', 'optimai', 'Professional services'], ['Batch 7', 'Mixed', 'nudge', 'SaaS and tech (founders and agency owners)'], ['Batch 8', 'Mixed', 'per', 'Repeat the industry with the most replies']];
   if (!Array.isArray(s.batch.hist)) s.batch.hist = []; if (!s.batch.seen || typeof s.batch.seen !== 'object') s.batch.seen = {};
   s.settings.find = Object.assign({ city: 'Melbourne', optimai: { industry: 'accounting', role: 'owner' }, nudge: { industry: 'SaaS', role: 'founder' } }, s.settings.find || {});
   s.settings.start = Object.assign({ optimai: s.settings.launchMon, nudge: s.settings.launchMon }, s.settings.start || {});
@@ -576,7 +579,7 @@ function vToday() {
 
   if (!past || true) h += prepHTML(t, dis);
   h += `<h2>${BLK.core[0]} <small>${BLK.core[1]} min · ${esc(P.name)}</small></h2>` + bar(mins, 60, full) + `<p class="d" style="margin:-2px 0 8px">Tap “More detail” on any item for the full how-to from the playbook.</p>` + P.core.map(c => row(c, false)).join('');
-  h += `<h2>${BLK.stretch[0]} <small>up to ${BLK.stretch[1]} min · for a 120-minute day</small></h2>` + bar(Math.min(60, stretchMins(t, pb)), 60, stretchMins(t, pb) >= 60) + P.extra.map(c => row(c, true)).join('');
+  h += `<h2>${BLK.stretch[0]} <small>up to ${BLK.stretch[1]} min · 120-minute day · Stream 2: prospecting is first</small></h2>` + bar(Math.min(60, stretchMins(t, pb)), 60, stretchMins(t, pb) >= 60) + P.extra.map(c => row(c, true)).join('');
   h += liBlockHTML(t, dis, false);
   h += wrapHTML(t, dis);
 
@@ -1241,6 +1244,13 @@ document.addEventListener('click', e => {
       ui.bedit = false; ui.bres = null; ui.paste = ''; ui.pmap = {}; toast(nm + ' started'); save(); render(); window.scrollTo(0, 0); return;
     }
     case 'batchsave': { const c = S.batch.cur; if (!c) return; c.name = val('bn_name') || c.name; c.pb = val('bn_pb') || c.pb; c.persona = val('bn_persona') || c.persona; c.industry = val('bn_ind'); c.filter = val('bn_filter'); c.start = mondayOf(val('bn_start') || c.start); ui.bedit = false; toast('Batch saved'); save(); render(); return; }
+    case 'brotuse': {
+      const r = S.batch.rot[+b.dataset.i]; if (!r) return;
+      if (batchState() === 'live' && !confirm('This ends the current batch (its results stay) and starts ' + r[0] + ' now.')) return;
+      if (S.batch.cur) S.batch.hist.push(Object.assign({}, S.batch.cur, { end: today() }));
+      S.batch.cur = { id: uid(), name: r[0], pb: r[2], persona: r[1], industry: r[3], filter: '', start: nextMonday() };
+      ui.bedit = false; ui.bres = null; ui.paste = ''; ui.pmap = {}; toast(r[0] + ' started'); save(); render(); window.scrollTo(0, 0); return;
+    }
     case 'batchedit': ui.bedit = b.dataset.k === '1'; render(); return;
     case 'batchend': { if (!confirm('End this batch now? Its results stay in Batch results.')) return; S.batch.hist.push(Object.assign({}, S.batch.cur, { end: today() })); S.batch.cur = null; ui.bres = null; save(); render(); return; }
     case 'bimport': act(bimport); return;
@@ -1377,6 +1387,7 @@ document.addEventListener('change', e => {
   if (a === 'importfile') { const f = b.files[0]; if (!f) return; const r = new FileReader(); r.onload = () => { try { restore(JSON.parse(r.result)); } catch (x) { alert('That is not a valid backup.'); } }; r.readAsText(f); b.value = ''; return; }
   const map = {
     ppb: () => { ui.ppb = b.value; },
+    brot: () => { const r = S.batch.rot[+b.dataset.i]; if (r) r[+b.dataset.f] = b.value; },
     lt: () => toggleLite(b.dataset.date || vdate(), b.dataset.pb, b.dataset.id, b.checked),
     rskeep: () => { ui.rsKeep = b.checked; return false; },
     rsgoals: () => { ui.rsGoals = b.checked; return false; },
@@ -1636,6 +1647,14 @@ function bprep() {
   });
   return { rows, headers, map, items, n: rows.length - 1, capped: rows.length - 1 > 300 };
 }
+function rotHTML() {
+  const used = S.batch.hist.map(x => x.name), cur = S.batch.cur ? S.batch.cur.name : '', rot = S.batch.rot;
+  const nextI = rot.findIndex(r => !used.includes(r[0]) && r[0] !== cur);
+  const pbo = (v, i) => `<select data-act="brot" data-i="${i}" data-f="2" aria-label="Playbook">${[['optimai', 'OptimAI'], ['nudge', 'Nudge'], ['per', 'Per contact']].map(x => `<option value="${x[0]}" ${v === x[0] ? 'selected' : ''}>${x[1]}</option>`).join('')}</select>`;
+  const pso = (v, i) => `<select data-act="brot" data-i="${i}" data-f="1" aria-label="Persona">${BPERSONAS.map(x => `<option ${v === x ? 'selected' : ''}>${x}</option>`).join('')}</select>`;
+  return `<h2>Your 8-week rotation <small>one batch a week</small></h2><p class="d" style="margin:0 0 8px">A new theme every week so the same group never sits in front of you for three weeks. Edit any row to fit your list. “Use” starts that batch. Week 8 is a placeholder: pick whatever the Batch results below say is working best.</p>` +
+    rot.map((r, i) => { const st = r[0] === cur ? '<span class="pill ok">Current</span>' : used.includes(r[0]) ? '<span class="pill">Done</span>' : i === nextI ? '<span class="pill warn">Next</span>' : ''; return `<div class="card rotrow ${r[0] === cur ? 'batchc' : ''}"><div class="row"><b>Week ${i + 1}</b>${st}</div><div class="form"><div><label class="l">Batch name</label><input data-act="brot" data-i="${i}" data-f="0" value="${esc(r[0])}"></div><div><label class="l">Who</label>${pso(r[1], i)}</div><div><label class="l">Playbook</label>${pbo(r[2], i)}</div><div><label class="l">Industry or focus</label><input data-act="brot" data-i="${i}" data-f="3" value="${esc(r[3])}"></div></div>${r[0] === cur || used.includes(r[0]) ? '' : `<button class="b ${i === nextI ? 'p' : ''}" data-act="brotuse" data-i="${i}">Use as this week’s batch</button>`}</div>`; }).join('');
+}
 function bform(b, isNew) {
   const v = b || { name: nextBatchName(), pb: 'per', persona: 'Business owners', industry: '', filter: '', start: nextMonday() };
   return `<div class="form"><div><label class="l" for="bn_name">Batch name</label><input id="bn_name" value="${esc(v.name)}"></div>
@@ -1678,6 +1697,7 @@ function vBatch() {
  <div class="row" style="margin-top:8px"><span class="chip">Today ${n} of ${N}</span><span class="chip">This week ${recs.length} of ${wkT}</span></div>${bar(recs.length, wkT, recs.length >= wkT)}</div>`;
   } else if (st === 'live' && ui.bedit) h += `<h2>Edit ${esc(b.name)}</h2>` + bform(b, false);
   else h += `<h2>${st === 'ended' ? esc(b.name) + ' has ended. Start the next batch' : 'Start your first batch'}</h2>` + bform(null, true);
+  h += rotHTML();
   h += `<h2>Add today’s ${N} <small>paste from your Sheet</small></h2>`;
   if (st !== 'live') h += '<div class="notice">Start this week’s batch first, then paste contacts into it.</div>';
   else {
@@ -1815,10 +1835,10 @@ function loadDesc() {
 }
 function prepHTML(t, dis) {
   const pb = S.settings.pb, det = detailHTML(pb, pb === 'optimai' ? 'disc' : 'res'), isT = t === today();
-  let h = `<h2>${BLK.prep[0]} <small>${BLK.prep[1]} min · ${esc(BLK.prep[2])}</small></h2>` + bar(sumX(t, PREP), 30, sumX(t, PREP) >= 30);
+  let h = `<h2>${BLK.prep[0]} <small>${BLK.prep[1]} min · Stream 1: people already in your Sheet</small></h2>` + bar(sumX(t, PREP), 30, sumX(t, PREP) >= 30);
   if (isT) h += batchCard(t);
   h += xRow(t, PREP[0], dis, loadDesc(), `<div class="lnks"><button class="b sm p" data-act="tab" data-k="batch">Open Batch →</button></div>`);
-  h += xRow(t, PREP[1], dis, undefined, det + `<div class="lnks"><button class="b sm" data-act="lgo" data-to="find" data-g="">Search prompts →</button><button class="b sm" data-act="lgo" data-to="pipe" data-g="">Pipeline →</button></div>`);
+  h += xRow(t, PREP[1], dis, undefined, det + `<div class="lnks"><button class="b sm" data-act="lgo" data-to="pipe" data-g="">Pipeline →</button></div>`);
   return h;
 }
 function wrapHTML(t, dis) {
