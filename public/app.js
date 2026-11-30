@@ -36,7 +36,7 @@ const PB = {
     name: 'OptimAI', tag: 'Workflow automation', max: 4, gaps: { 1: 4, 2: 6, 3: 11 },
     segs: ['Prof. services / agency', 'Trades', 'Other'],
     core: [
-      ['out', 'Outreach', 20, '5 to 8 LinkedIn requests, no pitch. Up to 3 emails to role-published addresses with your name, business address and an unsubscribe line.'],
+      ['out', 'Outreach', 20, 'Work the “Who to contact” list first: Today’s 15, then new prospects from Stream 2. Email only where the Email type is published, otherwise LinkedIn. 5 to 8 LinkedIn requests, no pitch. Up to 3 emails to role-published addresses with your name, business address and an unsubscribe line.'],
       ['fu', 'Replies and follow-ups', 15, 'Answer every new reply. Send follow-ups due today (day 4, 10, 21). Maximum 4 touches, then stop.'],
       ['conv', 'Conversations', 15, 'Prep or hold a discovery call, send a post-call summary, or chase an open proposal.'],
       ['part', 'Stakeholders and referrals', 5, 'One message, comment or reply to a stakeholder: a client, referral partner, introducer or partner prospect.'],
@@ -78,7 +78,7 @@ const PB = {
     name: 'Nudge Digital', tag: 'Founder and agency outreach', max: 3, gaps: { 1: 4, 2: 6 },
     segs: ['Founder (funding, launch, hiring)', 'Agency partner', 'Program manager', 'Other'],
     core: [
-      ['out', 'Outreach', 20, 'Send up to 5 personalised messages to prospects scoring 75+, each citing one specific verified observation. Email only to addresses published for that role, with your name, business, ABN and an unsubscribe line.'],
+      ['out', 'Outreach', 20, 'Work the “Who to contact” list first: Today’s 15, then new prospects from Stream 2. Email only where the Email type is published, otherwise LinkedIn. Send up to 5 personalised messages to prospects scoring 75+, each citing one specific verified observation. Email only to addresses published for that role, with your name, business, ABN and an unsubscribe line.'],
       ['deals', 'Replies and follow-ups', 20, 'Replies, inbound enquiries and open opportunities first. Then follow-ups due today (day 4, day 10, then stop). Same-day recap after every call, quote within 2 working days. Reply to every message within 24 hours.'],
       ['rel', 'Stakeholders and referrals', 10, 'Comment on 3 posts from founders, agency owners or program managers on your list (a specific insight, not praise), or send one message to a stakeholder: a client, partner, referrer or introducer.'],
       ['crm', 'Prospect CRM', 10, 'Update every record touched (source link, score, consent basis, channel, status, next action and due date). Write tomorrow’s three priorities.']],
@@ -578,7 +578,7 @@ function vToday() {
   }
 
   if (!past || true) h += prepHTML(t, dis);
-  h += `<h2>${BLK.core[0]} <small>${BLK.core[1]} min · ${esc(P.name)}</small></h2>` + bar(mins, 60, full) + `<p class="d" style="margin:-2px 0 8px">Tap “More detail” on any item for the full how-to from the playbook.</p>` + P.core.map(c => row(c, false)).join('');
+  h += `<h2>${BLK.core[0]} <small>${BLK.core[1]} min · ${esc(P.name)}</small></h2>` + bar(mins, 60, full) + (isT ? contactQueueHTML(t, pb, dis) : '') + `<p class="d" style="margin:-2px 0 8px">Tap “More detail” on any item for the full how-to from the playbook.</p>` + P.core.map(c => row(c, false)).join('');
   h += `<h2>${BLK.stretch[0]} <small>up to ${BLK.stretch[1]} min · 120-minute day · Stream 2: prospecting is first</small></h2>` + bar(Math.min(60, stretchMins(t, pb)), 60, stretchMins(t, pb) >= 60) + P.extra.map(c => row(c, true)).join('');
   h += liBlockHTML(t, dis, false);
   h += wrapHTML(t, dis);
@@ -1548,7 +1548,7 @@ function vLite() {
   if (fut) h += `<div class="notice">Planning view for ${fmt(t)}. Add tasks for that day and see what is due. Ticking opens on the day.</div>`;
   h += fut ? `<div class="card hero"><div class="txt"><b>${fmt(t, { weekday: 'long', day: 'numeric', month: 'long' })}</b><span class="d">Your Lite 30 will be: ${L.core.map(c => esc(c[1])).join(', ')}.</span></div></div>` : `<div class="card hero"><div class="ring" style="--p:${pct}"><span>${pct}%</span></div><div class="txt"><b>${full ? 'Lite core done' : mins + ' of 30 minutes'}</b><span class="d">${next ? 'Next: ' + esc(next[1]) + ' (' + next[2] + ' min)' : 'Everything essential is done. Optional extras below keep the momentum going.'}</span><div class="chips"><span class="chip">🔥 ${st.streak}-day streak</span><span class="chip">⭐ ${liteXP(t)} Lite XP ${isT ? 'today' : ''}</span><span class="chip">Level ${st.lv}</span></div></div></div>`;
   if (isT) h += batchCard(t);
-  h += `<h2>Lite 30 <small>${esc(P.name)}</small></h2>` + bar(mins, 30, full) + L.core.map(c => row(c, false)).join('');
+  h += `<h2>Lite 30 <small>${esc(P.name)}</small></h2>` + bar(mins, 30, full) + (isT ? contactQueueHTML(t, pb, fut ? 'disabled' : '') : '') + L.core.map(c => row(c, false)).join('');
   h += `<h2>Optional +30</h2>` + L.extra.map(c => row(c, true)).join('');
   const ck4 = pb === 'nudge' ? ['sent', 'reply', 'call', 'post'] : ['req', 'reply', 'call', 'post'], dn = (S.days[t] || { n: {} }).n;
   if (!fut) h += `<h2>${isT ? 'Today’s' : esc(relDay(t)) + '’s'} numbers</h2><div class="grid">` + ck4.map(k => `<div class="card ctr"><div class="d">${CT[k]}</div><div class="n">${dn[k] || 0}</div><div class="btns"><button data-act="ctr" data-k="${k}" data-v="-1" aria-label="Minus ${CT[k]}">−</button><button data-act="ctr" data-k="${k}" data-v="1" aria-label="Plus ${CT[k]}">+</button></div></div>`).join('') + `</div>`;
@@ -1867,6 +1867,19 @@ function liBlockHTML(t, dis, lite) {
   let h = `<h2>${BLK.li[0]} <small>${BLK.li[1]} min${lite ? ' · optional in Lite' : ''}</small></h2>` + bar(liMins(t), 30, liMins(t) >= 30);
   h += li ? liMainRow(t, li, dis, lite) : `<div class="card d">${liNext() ? 'No challenge task was ticked on this day.' : 'Challenge complete. Start a new cycle from the Challenge page.'}</div>`;
   return h + liBoostRows(t, dis, lite);
+}
+function contactQueue(pb) {
+  return S.prospects.filter(p => p.pb === pb && !p.dnc && !p.touches && p.stage === 'Discovered').sort((a, b) => (a.created || '') < (b.created || '') ? -1 : 1);
+}
+function contactQueueHTML(t, pb, dis) {
+  const q = contactQueue(pb), rt = today(), N = batchN();
+  const tag = p => p.bid ? (p.created === rt ? '<span class="pill ok">Today’s 15</span>' : '<span class="pill">Earlier batch</span>') : '<span class="pill warn">Stream 2 prospect</span>';
+  const how = p => { const em = p.ch === 'Email' && p.email && p.mail !== 'no'; return em ? 'Email' : 'LinkedIn'; };
+  let h = `<div class="card batchc"><b>Who to contact now <span class="d" style="display:inline">· ${q.length} not yet contacted</span></b><p class="d" style="margin:2px 0 8px">Stream 1 is the people you loaded from your Sheet. Stream 2 is the people you found yourself. Open their LinkedIn or email, send the message from a script, then press Log touch. That moves them to Contacted and counts the outreach.</p>`;
+  if (!q.length) return h + `<span class="d">Nobody waiting. Load today’s ${N} in Load & Qualify, or add prospects you find in Pipeline.</span></div>`;
+  h += q.slice(0, 20).map(p => { const hw = how(p); return `<div class="row sm"><div class="grow">${tag(p)} <b>${esc(p.name)}</b><span class="d">${esc(p.biz)}${p.role ? ' · ' + esc(p.role) : ''} · send by <b>${hw}</b></span>${contactLine(p)}</div><button class="b sm" data-act="lgo" data-pb="${pb}" data-to="scripts" data-g="${hw}">${hw} script →</button>${dis ? '' : `<button class="b p sm" data-act="touch" data-id="${p.id}">Log touch</button>`}</div>`; }).join('');
+  if (q.length > 20) h += `<span class="d">and ${q.length - 20} more in Pipeline.</span>`;
+  return h + `</div>`;
 }
 function dayPlanHTML(t) {
   const row = (label, a, b, chip) => `<button class="bkrow" data-act="tab" data-k="today"><span class="bkn">${label}${chip || ''}</span><span class="bkb"><i style="width:${Math.min(100, Math.round(a / b * 100))}%"></i></span><span class="bkm">${a}/${b}</span></button>`;
